@@ -3,7 +3,7 @@ import logging
 from fastapi import FastAPI
 
 from agent.api.errors import register_exception_handlers
-from agent.api.routes import router
+from agent.api.routes import protected_router, public_router
 from agent.config.logging import setup_logging
 from agent.config.settings import get_settings
 
@@ -24,8 +24,8 @@ app = FastAPI(
     openapi_url=openapi_url,
 )
 
-app.include_router(router)
+app.include_router(public_router)
+app.include_router(protected_router)
 register_exception_handlers(app)
 
 logger.info("Kubernetes agent started")
-

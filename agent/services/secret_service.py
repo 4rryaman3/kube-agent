@@ -14,7 +14,7 @@ class SecretService:
     @staticmethod
     def _to_secret_metadata(secret: V1Secret) -> SecretMetadata:
         data = secret.data or {}
-        binary_data = secret.binary_data or {}
+        binary_data = getattr(secret, "binary_data", None) or {}
         key_names = sorted(set(list(data.keys()) + list(binary_data.keys())))
         return SecretMetadata(
             namespace=secret.metadata.namespace,
@@ -37,7 +37,7 @@ class SecretService:
     def reveal_secret_data(self, namespace: str, name: str) -> dict[str, str]:
         secret = self._read_secret(namespace, name)
         data = secret.data or {}
-        binary_data = secret.binary_data or {}
+        binary_data = getattr(secret, "binary_data", None) or {}
         revealed: dict[str, str] = {}
 
         for key, value in data.items():
