@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-agent
+  namespace: kube-agent
+  labels:
+    app: kube-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kube-agent
+  template:
+    metadata:
+      labels:
+        app: kube-agent
+    spec:
+      serviceAccountName: kube-agent
+      containers:
+        - name: kube-agent
+          image: kube-agent:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: http
+          env:
+            - name: AGENT_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: kube-agent-auth
+                  key: AGENT_CLIENT_ID
+            - name: AGENT_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: kube-agent-auth
+                  key: AGENT_CLIENT_SECRET
+            - name: AGENT_IN_CLUSTER
+              value: "true"
+            - name: AGENT_LOG_LEVEL
+              value: "INFO"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+

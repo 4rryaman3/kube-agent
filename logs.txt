@@ -1,0 +1,929 @@
+
+==> Audit <==
+|---------|---------------------------------------------------------|--------------|-------------------------|---------|---------------------|---------------------|
+| Command |                          Args                           |   Profile    |          User           | Version |     Start Time      |      End Time       |
+|---------|---------------------------------------------------------|--------------|-------------------------|---------|---------------------|---------------------|
+| start   | --kubernetes-version=stable                             | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 21 Oct 25 15:51 IST | 21 Oct 25 15:52 IST |
+| addons  | enable ingress                                          | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 21 Oct 25 15:52 IST | 21 Oct 25 15:52 IST |
+| ssh     |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 21 Oct 25 15:59 IST |                     |
+| ip      |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 21 Oct 25 16:08 IST | 21 Oct 25 16:08 IST |
+| ip      |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 21 Oct 25 16:08 IST | 21 Oct 25 16:08 IST |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 05 Nov 25 10:53 IST |                     |
+| start   |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 05 Nov 25 10:53 IST | 05 Nov 25 10:54 IST |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 05 Nov 25 10:54 IST |                     |
+| service | -n kube-agent-dev                                       | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 05 Nov 25 10:55 IST | 05 Nov 25 11:50 IST |
+|         | kube-agent-dev-svc                                      |              |                         |         |                     |                     |
+| ssh     |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 05 Nov 25 10:57 IST |                     |
+| service | -n kube-agent-dev                                       | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 05 Nov 25 11:50 IST | 05 Nov 25 13:01 IST |
+|         | kube-agent-dev-svc                                      |              |                         |         |                     |                     |
+| ssh     |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 05 Nov 25 11:54 IST |                     |
+| start   |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 13:58 IST |                     |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 14:00 IST |                     |
+| ssh     |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 14:09 IST |                     |
+| start   |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 14:09 IST | 10 Nov 25 14:10 IST |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 14:10 IST |                     |
+| ip      |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 14:13 IST | 10 Nov 25 14:13 IST |
+| node    |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 14:19 IST |                     |
+| node    | list                                                    | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 14:19 IST |                     |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 14:20 IST |                     |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 10 Nov 25 17:47 IST |                     |
+| start   |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 19 Nov 25 12:40 IST |                     |
+| start   |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 19 Nov 25 12:42 IST | 19 Nov 25 12:43 IST |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 19 Nov 25 12:43 IST |                     |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 16 Dec 25 12:25 IST |                     |
+| start   |                                                         | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 16 Dec 25 12:25 IST | 16 Dec 25 12:26 IST |
+| mount   | D:\products\master-split\kube-agent:/mnt/dev/kube-agent | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 16 Dec 25 12:27 IST |                     |
+| start   | -p kube-jit-lab --nodes=3                               | kube-jit-lab | AzureAD\ShreeArryamanAS | v1.36.0 | 20 Apr 26 06:16 IST |                     |
+|         | --cpus=2 --memory=4096                                  |              |                         |         |                     |                     |
+|         | --driver=docker                                         |              |                         |         |                     |                     |
+| config  | get driver                                              | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 20 Apr 26 06:16 IST |                     |
+| start   | -p kube-jit-lab --nodes=3                               | kube-jit-lab | AzureAD\ShreeArryamanAS | v1.36.0 | 20 Apr 26 06:19 IST |                     |
+|         | --cpus=2 --memory=4096                                  |              |                         |         |                     |                     |
+|         | --driver=docker                                         |              |                         |         |                     |                     |
+| start   | -p kube-jit-lab --nodes=3                               | kube-jit-lab | AzureAD\ShreeArryamanAS | v1.36.0 | 20 Apr 26 06:20 IST | 20 Apr 26 06:21 IST |
+|         | --cpus=2 --memory=4096                                  |              |                         |         |                     |                     |
+|         | --driver=docker                                         |              |                         |         |                     |                     |
+| service | frontend-external -n app-demo                           | kube-jit-lab | AzureAD\ShreeArryamanAS | v1.36.0 | 20 Apr 26 06:26 IST |                     |
+|         | -p kube-jit-lab --url                                   |              |                         |         |                     |                     |
+| image   | load kube-agent:local                                   | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 20 Apr 26 06:31 IST |                     |
+| image   | load kube-agent:local                                   | minikube     | AzureAD\ShreeArryamanAS | v1.36.0 | 20 Apr 26 06:32 IST |                     |
+|---------|---------------------------------------------------------|--------------|-------------------------|---------|---------------------|---------------------|
+
+
+==> Last Start <==
+Log file created at: 2026/04/20 06:20:36
+Running on machine: ArryamanF0JJSL3
+Binary: Built with gc go1.24.0 for windows/amd64
+Log line format: [IWEF]mmdd hh:mm:ss.uuuuuu threadid file:line] msg
+I0420 06:20:36.562640   54312 out.go:345] Setting OutFile to fd 2264 ...
+I0420 06:20:36.562640   54312 out.go:392] TERM=,COLORTERM=, which probably does not support color
+I0420 06:20:36.562640   54312 out.go:358] Setting ErrFile to fd 748...
+I0420 06:20:36.562640   54312 out.go:392] TERM=,COLORTERM=, which probably does not support color
+W0420 06:20:36.608393   54312 root.go:314] Error reading config file at C:\Users\ShreeArryamanAS\.minikube\config\config.json: open C:\Users\ShreeArryamanAS\.minikube\config\config.json: The system cannot find the file specified.
+I0420 06:20:36.611753   54312 out.go:352] Setting JSON to false
+I0420 06:20:36.612276   54312 start.go:130] hostinfo: {"hostname":"ArryamanF0JJSL3","uptime":268435,"bootTime":1776377801,"procs":634,"os":"windows","platform":"Microsoft Windows 11 Pro","platformFamily":"Standalone Workstation","platformVersion":"10.0.26200.8037 Build 26200.8037","kernelVersion":"10.0.26200.8037 Build 26200.8037","kernelArch":"x86_64","virtualizationSystem":"","virtualizationRole":"","hostId":"5d4acc57-43e8-4465-9919-c5c8ed6dca99"}
+W0420 06:20:36.612816   54312 start.go:138] gopshost.Virtualization returned error: not implemented yet
+I0420 06:20:36.613359   54312 out.go:177] * [kube-jit-lab] minikube v1.36.0 on Microsoft Windows 11 Pro 10.0.26200.8037 Build 26200.8037
+I0420 06:20:36.614910   54312 config.go:182] Loaded profile config "kube-jit-lab": Driver=docker, ContainerRuntime=docker, KubernetesVersion=v1.33.1
+I0420 06:20:36.614910   54312 notify.go:220] Checking for updates...
+I0420 06:20:36.616173   54312 driver.go:404] Setting default libvirt URI to qemu:///system
+I0420 06:20:36.738374   54312 docker.go:123] docker version: linux-28.3.2:Docker Desktop 4.44.0 (201307)
+I0420 06:20:36.747437   54312 cli_runner.go:164] Run: docker system info --format "{{json .}}"
+I0420 06:20:37.106663   54312 info.go:266] docker info: {ID:c8ffcb97-05a8-44c3-8d78-a5a7de225a7c Containers:1 ContainersRunning:1 ContainersPaused:0 ContainersStopped:0 Images:11 Driver:overlayfs DriverStatus:[[driver-type io.containerd.snapshotter.v1]] SystemStatus:<nil> Plugins:{Volume:[local] Network:[bridge host ipvlan macvlan null overlay] Authorization:<nil> Log:[awslogs fluentd gcplogs gelf journald json-file local splunk syslog]} MemoryLimit:true SwapLimit:true KernelMemory:false KernelMemoryTCP:false CPUCfsPeriod:true CPUCfsQuota:true CPUShares:true CPUSet:true PidsLimit:true IPv4Forwarding:true BridgeNfIptables:false BridgeNfIP6Tables:false Debug:false NFd:75 OomKillDisable:false NGoroutines:103 SystemTime:2026-04-20 00:50:36.672391838 +0000 UTC LoggingDriver:json-file CgroupDriver:cgroupfs NEventsListener:14 KernelVersion:6.6.87.2-microsoft-standard-WSL2 OperatingSystem:Docker Desktop OSType:linux Architecture:x86_64 IndexServerAddress:https://index.docker.io/v1/ RegistryConfig:{AllowNondistributableArtifactsCIDRs:[] AllowNondistributableArtifactsHostnames:[] InsecureRegistryCIDRs:[::1/128 127.0.0.0/8] IndexConfigs:{DockerIo:{Name:docker.io Mirrors:[] Secure:true Official:true}} Mirrors:[]} NCPU:4 MemTotal:8329084928 GenericResources:<nil> DockerRootDir:/var/lib/docker HTTPProxy:http.docker.internal:3128 HTTPSProxy:http.docker.internal:3128 NoProxy:hubproxy.docker.internal Name:docker-desktop Labels:[com.docker.desktop.address=npipe://\\.\pipe\docker_cli] ExperimentalBuild:false ServerVersion:28.3.2 ClusterStore: ClusterAdvertise: Runtimes:{Runc:{Path:runc}} DefaultRuntime:runc Swarm:{NodeID: NodeAddr: LocalNodeState:inactive ControlAvailable:false Error: RemoteManagers:<nil>} LiveRestoreEnabled:false Isolation: InitBinary:docker-init ContainerdCommit:{ID:05044ec0a9a75232cad458027ca83437aae3f4da Expected:} RuncCommit:{ID:v1.2.5-0-g59923ef Expected:} InitCommit:{ID:de40ad0 Expected:} SecurityOptions:[name=seccomp,profile=builtin name=cgroupns] ProductLicense: Warnings:[WARNING: DOCKER_INSECURE_NO_IPTABLES_RAW is set] ServerErrors:[] ClientInfo:{Debug:true Plugins:[map[Name:ai Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-ai.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-ai.exe] ShortDescription:Docker AI Agent - Ask Gordon Vendor:Docker Inc. Version:v1.9.11] map[Name:buildx Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-buildx.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-buildx.exe] ShortDescription:Docker Buildx Vendor:Docker Inc. Version:v0.26.1-desktop.1] map[Name:cloud Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-cloud.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-cloud.exe] ShortDescription:Docker Cloud Vendor:Docker Inc. Version:v0.4.11] map[Name:compose Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-compose.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-compose.exe] ShortDescription:Docker Compose Vendor:Docker Inc. Version:v2.39.1-desktop.1] map[Name:debug Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-debug.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-debug.exe] ShortDescription:Get a shell into any image or container Vendor:Docker Inc. Version:0.0.42] map[Name:desktop Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-desktop.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-desktop.exe] ShortDescription:Docker Desktop commands Vendor:Docker Inc. Version:v0.2.0] map[Name:extension Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-extension.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-extension.exe] ShortDescription:Manages Docker extensions Vendor:Docker Inc. Version:v0.2.29] map[Name:init Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-init.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-init.exe] ShortDescription:Creates Docker-related starter files for your project Vendor:Docker Inc. Version:v1.4.0] map[Name:mcp Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-mcp.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-mcp.exe] ShortDescription:Docker MCP Plugin Vendor:Docker Inc. Version:v0.13.0] map[Name:model Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-model.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-model.exe] ShortDescription:Docker Model Runner (EXPERIMENTAL) Vendor:Docker Inc. Version:v0.1.36] map[Name:offload Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-offload.exe SchemaVersion:0.1.0 ShortDescription:Docker Offload Vendor:Docker Inc. Version:v0.4.11] map[Name:sbom Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-sbom.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-sbom.exe] ShortDescription:View the packaged-based Software Bill Of Materials (SBOM) for an image URL:https://github.com/docker/sbom-cli-plugin Vendor:Anchore Inc. Version:0.6.0] map[Name:scout Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-scout.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-scout.exe] ShortDescription:Docker Scout Vendor:Docker Inc. Version:v1.18.2]] Warnings:<nil>}}
+I0420 06:20:37.107194   54312 out.go:177] * Using the docker driver based on existing profile
+I0420 06:20:37.107831   54312 start.go:304] selected driver: docker
+I0420 06:20:37.107831   54312 start.go:908] validating driver "docker" against &{Name:kube-jit-lab KeepContext:false EmbedCerts:false MinikubeISO: KicBaseImage:gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b Memory:4096 CPUs:2 DiskSize:20000 Driver:docker HyperkitVpnKitSock: HyperkitVSockPorts:[] DockerEnv:[] ContainerVolumeMounts:[] InsecureRegistry:[] RegistryMirror:[] HostOnlyCIDR:192.168.59.1/24 HypervVirtualSwitch: HypervUseExternalSwitch:false HypervExternalAdapter: KVMNetwork:default KVMQemuURI:qemu:///system KVMGPU:false KVMHidden:false KVMNUMACount:1 APIServerPort:8443 DockerOpt:[] DisableDriverMounts:false NFSShare:[] NFSSharesRoot:/nfsshares UUID: NoVTXCheck:false DNSProxy:false HostDNSResolver:true HostOnlyNicType:virtio NatNicType:virtio SSHIPAddress: SSHUser:root SSHKey: SSHPort:22 KubernetesConfig:{KubernetesVersion:v1.33.1 ClusterName:kube-jit-lab Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:docker CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:} Nodes:[{Name: IP:192.168.58.2 Port:8443 KubernetesVersion:v1.33.1 ContainerRuntime:docker ControlPlane:true Worker:true}] Addons:map[] CustomAddonImages:map[] CustomAddonRegistries:map[] VerifyComponents:map[apiserver:true system_pods:true] StartHostTimeout:6m0s ScheduledStop:<nil> ExposedPorts:[] ListenAddress: Network: Subnet: MultiNodeRequested:true ExtraDisks:0 CertExpiration:26280h0m0s Mount:false MountString:C:\Users\ShreeArryamanAS:/minikube-host Mount9PVersion:9p2000.L MountGID:docker MountIP: MountMSize:262144 MountOptions:[] MountPort:0 MountType:9p MountUID:docker BinaryMirror: DisableOptimizations:false DisableMetrics:false CustomQemuFirmwarePath: SocketVMnetClientPath: SocketVMnetPath: StaticIP: SSHAuthSock: SSHAgentPID:0 GPUs: AutoPauseInterval:1m0s}
+I0420 06:20:37.107831   54312 start.go:919] status for docker: {Installed:true Healthy:true Running:false NeedsImprovement:false Error:<nil> Reason: Fix: Doc: Version:}
+I0420 06:20:37.175079   54312 cli_runner.go:164] Run: docker system info --format "{{json .}}"
+I0420 06:20:37.564237   54312 info.go:266] docker info: {ID:c8ffcb97-05a8-44c3-8d78-a5a7de225a7c Containers:1 ContainersRunning:1 ContainersPaused:0 ContainersStopped:0 Images:11 Driver:overlayfs DriverStatus:[[driver-type io.containerd.snapshotter.v1]] SystemStatus:<nil> Plugins:{Volume:[local] Network:[bridge host ipvlan macvlan null overlay] Authorization:<nil> Log:[awslogs fluentd gcplogs gelf journald json-file local splunk syslog]} MemoryLimit:true SwapLimit:true KernelMemory:false KernelMemoryTCP:false CPUCfsPeriod:true CPUCfsQuota:true CPUShares:true CPUSet:true PidsLimit:true IPv4Forwarding:true BridgeNfIptables:false BridgeNfIP6Tables:false Debug:false NFd:75 OomKillDisable:false NGoroutines:103 SystemTime:2026-04-20 00:50:37.135624007 +0000 UTC LoggingDriver:json-file CgroupDriver:cgroupfs NEventsListener:14 KernelVersion:6.6.87.2-microsoft-standard-WSL2 OperatingSystem:Docker Desktop OSType:linux Architecture:x86_64 IndexServerAddress:https://index.docker.io/v1/ RegistryConfig:{AllowNondistributableArtifactsCIDRs:[] AllowNondistributableArtifactsHostnames:[] InsecureRegistryCIDRs:[::1/128 127.0.0.0/8] IndexConfigs:{DockerIo:{Name:docker.io Mirrors:[] Secure:true Official:true}} Mirrors:[]} NCPU:4 MemTotal:8329084928 GenericResources:<nil> DockerRootDir:/var/lib/docker HTTPProxy:http.docker.internal:3128 HTTPSProxy:http.docker.internal:3128 NoProxy:hubproxy.docker.internal Name:docker-desktop Labels:[com.docker.desktop.address=npipe://\\.\pipe\docker_cli] ExperimentalBuild:false ServerVersion:28.3.2 ClusterStore: ClusterAdvertise: Runtimes:{Runc:{Path:runc}} DefaultRuntime:runc Swarm:{NodeID: NodeAddr: LocalNodeState:inactive ControlAvailable:false Error: RemoteManagers:<nil>} LiveRestoreEnabled:false Isolation: InitBinary:docker-init ContainerdCommit:{ID:05044ec0a9a75232cad458027ca83437aae3f4da Expected:} RuncCommit:{ID:v1.2.5-0-g59923ef Expected:} InitCommit:{ID:de40ad0 Expected:} SecurityOptions:[name=seccomp,profile=builtin name=cgroupns] ProductLicense: Warnings:[WARNING: DOCKER_INSECURE_NO_IPTABLES_RAW is set] ServerErrors:[] ClientInfo:{Debug:true Plugins:[map[Name:ai Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-ai.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-ai.exe] ShortDescription:Docker AI Agent - Ask Gordon Vendor:Docker Inc. Version:v1.9.11] map[Name:buildx Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-buildx.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-buildx.exe] ShortDescription:Docker Buildx Vendor:Docker Inc. Version:v0.26.1-desktop.1] map[Name:cloud Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-cloud.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-cloud.exe] ShortDescription:Docker Cloud Vendor:Docker Inc. Version:v0.4.11] map[Name:compose Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-compose.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-compose.exe] ShortDescription:Docker Compose Vendor:Docker Inc. Version:v2.39.1-desktop.1] map[Name:debug Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-debug.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-debug.exe] ShortDescription:Get a shell into any image or container Vendor:Docker Inc. Version:0.0.42] map[Name:desktop Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-desktop.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-desktop.exe] ShortDescription:Docker Desktop commands Vendor:Docker Inc. Version:v0.2.0] map[Name:extension Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-extension.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-extension.exe] ShortDescription:Manages Docker extensions Vendor:Docker Inc. Version:v0.2.29] map[Name:init Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-init.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-init.exe] ShortDescription:Creates Docker-related starter files for your project Vendor:Docker Inc. Version:v1.4.0] map[Name:mcp Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-mcp.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-mcp.exe] ShortDescription:Docker MCP Plugin Vendor:Docker Inc. Version:v0.13.0] map[Name:model Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-model.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-model.exe] ShortDescription:Docker Model Runner (EXPERIMENTAL) Vendor:Docker Inc. Version:v0.1.36] map[Name:offload Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-offload.exe SchemaVersion:0.1.0 ShortDescription:Docker Offload Vendor:Docker Inc. Version:v0.4.11] map[Name:sbom Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-sbom.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-sbom.exe] ShortDescription:View the packaged-based Software Bill Of Materials (SBOM) for an image URL:https://github.com/docker/sbom-cli-plugin Vendor:Anchore Inc. Version:0.6.0] map[Name:scout Path:C:\Users\ShreeArryamanAS\.docker\cli-plugins\docker-scout.exe SchemaVersion:0.1.0 ShadowedPaths:[C:\Program Files\Docker\cli-plugins\docker-scout.exe] ShortDescription:Docker Scout Vendor:Docker Inc. Version:v1.18.2]] Warnings:<nil>}}
+W0420 06:20:37.564237   54312 out.go:270] ! You cannot change the number of nodes for an existing minikube cluster. Please use 'minikube node add' to add nodes to an existing cluster.
+I0420 06:20:37.564237   54312 cni.go:84] Creating CNI manager for ""
+I0420 06:20:37.564237   54312 cni.go:136] multinode detected (1 nodes found), recommending kindnet
+I0420 06:20:37.564237   54312 start.go:347] cluster config:
+{Name:kube-jit-lab KeepContext:false EmbedCerts:false MinikubeISO: KicBaseImage:gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b Memory:4096 CPUs:2 DiskSize:20000 Driver:docker HyperkitVpnKitSock: HyperkitVSockPorts:[] DockerEnv:[] ContainerVolumeMounts:[] InsecureRegistry:[] RegistryMirror:[] HostOnlyCIDR:192.168.59.1/24 HypervVirtualSwitch: HypervUseExternalSwitch:false HypervExternalAdapter: KVMNetwork:default KVMQemuURI:qemu:///system KVMGPU:false KVMHidden:false KVMNUMACount:1 APIServerPort:8443 DockerOpt:[] DisableDriverMounts:false NFSShare:[] NFSSharesRoot:/nfsshares UUID: NoVTXCheck:false DNSProxy:false HostDNSResolver:true HostOnlyNicType:virtio NatNicType:virtio SSHIPAddress: SSHUser:root SSHKey: SSHPort:22 KubernetesConfig:{KubernetesVersion:v1.33.1 ClusterName:kube-jit-lab Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:docker CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:} Nodes:[{Name: IP:192.168.58.2 Port:8443 KubernetesVersion:v1.33.1 ContainerRuntime:docker ControlPlane:true Worker:true}] Addons:map[] CustomAddonImages:map[] CustomAddonRegistries:map[] VerifyComponents:map[apiserver:true system_pods:true] StartHostTimeout:6m0s ScheduledStop:<nil> ExposedPorts:[] ListenAddress: Network: Subnet: MultiNodeRequested:true ExtraDisks:0 CertExpiration:26280h0m0s Mount:false MountString:C:\Users\ShreeArryamanAS:/minikube-host Mount9PVersion:9p2000.L MountGID:docker MountIP: MountMSize:262144 MountOptions:[] MountPort:0 MountType:9p MountUID:docker BinaryMirror: DisableOptimizations:false DisableMetrics:false CustomQemuFirmwarePath: SocketVMnetClientPath: SocketVMnetPath: StaticIP: SSHAuthSock: SSHAgentPID:0 GPUs: AutoPauseInterval:1m0s}
+I0420 06:20:37.565256   54312 out.go:177] * Starting "kube-jit-lab" primary control-plane node in "kube-jit-lab" cluster
+I0420 06:20:37.565775   54312 cache.go:121] Beginning downloading kic base image for docker with docker
+I0420 06:20:37.566305   54312 out.go:177] * Pulling base image v0.0.47 ...
+I0420 06:20:37.566305   54312 preload.go:131] Checking if preload exists for k8s version v1.33.1 and runtime docker
+I0420 06:20:37.566305   54312 image.go:81] Checking for gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b in local docker daemon
+I0420 06:20:37.567074   54312 preload.go:146] Found local preload: C:\Users\ShreeArryamanAS\.minikube\cache\preloaded-tarball\preloaded-images-k8s-v18-v1.33.1-docker-overlay2-amd64.tar.lz4
+I0420 06:20:37.567074   54312 cache.go:56] Caching tarball of preloaded images
+I0420 06:20:37.567074   54312 preload.go:172] Found C:\Users\ShreeArryamanAS\.minikube\cache\preloaded-tarball\preloaded-images-k8s-v18-v1.33.1-docker-overlay2-amd64.tar.lz4 in cache, skipping download
+I0420 06:20:37.567074   54312 cache.go:59] Finished verifying existence of preloaded tar for v1.33.1 on docker
+I0420 06:20:37.567602   54312 profile.go:143] Saving config to C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab\config.json ...
+I0420 06:20:37.720210   54312 cache.go:150] Downloading gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b to local cache
+I0420 06:20:37.720210   54312 localpath.go:146] windows sanitize: C:\Users\ShreeArryamanAS\.minikube\cache\kic\amd64\kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b.tar -> C:\Users\ShreeArryamanAS\.minikube\cache\kic\amd64\kicbase_v0.0.47@sha256_6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b.tar
+I0420 06:20:37.720210   54312 localpath.go:146] windows sanitize: C:\Users\ShreeArryamanAS\.minikube\cache\kic\amd64\kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b.tar -> C:\Users\ShreeArryamanAS\.minikube\cache\kic\amd64\kicbase_v0.0.47@sha256_6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b.tar
+I0420 06:20:37.720743   54312 image.go:65] Checking for gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b in local cache directory
+I0420 06:20:37.720743   54312 image.go:68] Found gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b in local cache directory, skipping pull
+I0420 06:20:37.720743   54312 image.go:137] gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b exists in cache, skipping pull
+I0420 06:20:37.720743   54312 cache.go:153] successfully saved gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b as a tarball
+I0420 06:20:37.720743   54312 cache.go:163] Loading gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b from local cache
+I0420 06:20:37.720743   54312 localpath.go:146] windows sanitize: C:\Users\ShreeArryamanAS\.minikube\cache\kic\amd64\kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b.tar -> C:\Users\ShreeArryamanAS\.minikube\cache\kic\amd64\kicbase_v0.0.47@sha256_6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b.tar
+I0420 06:20:51.121232   54312 cache.go:165] successfully loaded and using gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b from cached tarball
+I0420 06:20:51.121232   54312 cache.go:230] Successfully downloaded all kic artifacts
+I0420 06:20:51.121232   54312 start.go:360] acquireMachinesLock for kube-jit-lab: {Name:mkb7836c9b234b3feb266151be9de281cd6ea2c7 Clock:{} Delay:500ms Timeout:10m0s Cancel:<nil>}
+I0420 06:20:51.121759   54312 start.go:364] duration metric: took 527µs to acquireMachinesLock for "kube-jit-lab"
+I0420 06:20:51.121759   54312 start.go:96] Skipping create...Using existing machine configuration
+I0420 06:20:51.121759   54312 fix.go:54] fixHost starting: 
+I0420 06:20:51.138604   54312 cli_runner.go:164] Run: docker container inspect kube-jit-lab --format={{.State.Status}}
+I0420 06:20:51.218640   54312 fix.go:112] recreateIfNeeded on kube-jit-lab: state=Running err=<nil>
+W0420 06:20:51.218640   54312 fix.go:138] unexpected machine state, will restart: <nil>
+I0420 06:20:51.219165   54312 out.go:177] * Updating the running docker "kube-jit-lab" container ...
+I0420 06:20:51.219690   54312 machine.go:93] provisionDockerMachine start ...
+I0420 06:20:51.226702   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:51.301531   54312 main.go:141] libmachine: Using SSH client type: native
+I0420 06:20:51.302075   54312 main.go:141] libmachine: &{{{<nil> 0 [] [] []} docker [0x71a9e0] 0x71d520 <nil>  [] 0s} 127.0.0.1 38920 <nil> <nil>}
+I0420 06:20:51.302075   54312 main.go:141] libmachine: About to run SSH command:
+hostname
+I0420 06:20:51.429438   54312 main.go:141] libmachine: SSH cmd err, output: <nil>: kube-jit-lab
+
+I0420 06:20:51.429438   54312 ubuntu.go:169] provisioning hostname "kube-jit-lab"
+I0420 06:20:51.438207   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:51.518821   54312 main.go:141] libmachine: Using SSH client type: native
+I0420 06:20:51.519367   54312 main.go:141] libmachine: &{{{<nil> 0 [] [] []} docker [0x71a9e0] 0x71d520 <nil>  [] 0s} 127.0.0.1 38920 <nil> <nil>}
+I0420 06:20:51.519367   54312 main.go:141] libmachine: About to run SSH command:
+sudo hostname kube-jit-lab && echo "kube-jit-lab" | sudo tee /etc/hostname
+I0420 06:20:51.664955   54312 main.go:141] libmachine: SSH cmd err, output: <nil>: kube-jit-lab
+
+I0420 06:20:51.675779   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:51.755239   54312 main.go:141] libmachine: Using SSH client type: native
+I0420 06:20:51.755239   54312 main.go:141] libmachine: &{{{<nil> 0 [] [] []} docker [0x71a9e0] 0x71d520 <nil>  [] 0s} 127.0.0.1 38920 <nil> <nil>}
+I0420 06:20:51.755239   54312 main.go:141] libmachine: About to run SSH command:
+
+		if ! grep -xq '.*\skube-jit-lab' /etc/hosts; then
+			if grep -xq '127.0.1.1\s.*' /etc/hosts; then
+				sudo sed -i 's/^127.0.1.1\s.*/127.0.1.1 kube-jit-lab/g' /etc/hosts;
+			else 
+				echo '127.0.1.1 kube-jit-lab' | sudo tee -a /etc/hosts; 
+			fi
+		fi
+I0420 06:20:51.882317   54312 main.go:141] libmachine: SSH cmd err, output: <nil>: 
+I0420 06:20:51.882317   54312 ubuntu.go:175] set auth options {CertDir:C:\Users\ShreeArryamanAS\.minikube CaCertPath:C:\Users\ShreeArryamanAS\.minikube\certs\ca.pem CaPrivateKeyPath:C:\Users\ShreeArryamanAS\.minikube\certs\ca-key.pem CaCertRemotePath:/etc/docker/ca.pem ServerCertPath:C:\Users\ShreeArryamanAS\.minikube\machines\server.pem ServerKeyPath:C:\Users\ShreeArryamanAS\.minikube\machines\server-key.pem ClientKeyPath:C:\Users\ShreeArryamanAS\.minikube\certs\key.pem ServerCertRemotePath:/etc/docker/server.pem ServerKeyRemotePath:/etc/docker/server-key.pem ClientCertPath:C:\Users\ShreeArryamanAS\.minikube\certs\cert.pem ServerCertSANs:[] StorePath:C:\Users\ShreeArryamanAS\.minikube}
+I0420 06:20:51.882317   54312 ubuntu.go:177] setting up certificates
+I0420 06:20:51.882317   54312 provision.go:84] configureAuth start
+I0420 06:20:51.890045   54312 cli_runner.go:164] Run: docker container inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}},{{.GlobalIPv6Address}}{{end}}" kube-jit-lab
+I0420 06:20:51.960911   54312 provision.go:143] copyHostCerts
+I0420 06:20:51.960911   54312 exec_runner.go:144] found C:\Users\ShreeArryamanAS\.minikube/cert.pem, removing ...
+I0420 06:20:51.960911   54312 exec_runner.go:203] rm: C:\Users\ShreeArryamanAS\.minikube\cert.pem
+I0420 06:20:51.961445   54312 exec_runner.go:151] cp: C:\Users\ShreeArryamanAS\.minikube\certs\cert.pem --> C:\Users\ShreeArryamanAS\.minikube/cert.pem (1147 bytes)
+I0420 06:20:51.961976   54312 exec_runner.go:144] found C:\Users\ShreeArryamanAS\.minikube/key.pem, removing ...
+I0420 06:20:51.961976   54312 exec_runner.go:203] rm: C:\Users\ShreeArryamanAS\.minikube\key.pem
+I0420 06:20:51.961976   54312 exec_runner.go:151] cp: C:\Users\ShreeArryamanAS\.minikube\certs\key.pem --> C:\Users\ShreeArryamanAS\.minikube/key.pem (1679 bytes)
+I0420 06:20:51.962497   54312 exec_runner.go:144] found C:\Users\ShreeArryamanAS\.minikube/ca.pem, removing ...
+I0420 06:20:51.962497   54312 exec_runner.go:203] rm: C:\Users\ShreeArryamanAS\.minikube\ca.pem
+I0420 06:20:51.962497   54312 exec_runner.go:151] cp: C:\Users\ShreeArryamanAS\.minikube\certs\ca.pem --> C:\Users\ShreeArryamanAS\.minikube/ca.pem (1103 bytes)
+I0420 06:20:51.963019   54312 provision.go:117] generating server cert: C:\Users\ShreeArryamanAS\.minikube\machines\server.pem ca-key=C:\Users\ShreeArryamanAS\.minikube\certs\ca.pem private-key=C:\Users\ShreeArryamanAS\.minikube\certs\ca-key.pem org=ShreeArryamanAS.kube-jit-lab san=[127.0.0.1 192.168.58.2 kube-jit-lab localhost minikube]
+I0420 06:20:52.092707   54312 provision.go:177] copyRemoteCerts
+I0420 06:20:52.095763   54312 ssh_runner.go:195] Run: sudo mkdir -p /etc/docker /etc/docker /etc/docker
+I0420 06:20:52.105177   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:52.177885   54312 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:38920 SSHKeyPath:C:\Users\ShreeArryamanAS\.minikube\machines\kube-jit-lab\id_rsa Username:docker}
+I0420 06:20:52.276418   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\machines\server-key.pem --> /etc/docker/server-key.pem (1675 bytes)
+I0420 06:20:52.306279   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\certs\ca.pem --> /etc/docker/ca.pem (1103 bytes)
+I0420 06:20:52.333808   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\machines\server.pem --> /etc/docker/server.pem (1229 bytes)
+I0420 06:20:52.366783   54312 provision.go:87] duration metric: took 484.4654ms to configureAuth
+I0420 06:20:52.366783   54312 ubuntu.go:193] setting minikube options for container-runtime
+I0420 06:20:52.367287   54312 config.go:182] Loaded profile config "kube-jit-lab": Driver=docker, ContainerRuntime=docker, KubernetesVersion=v1.33.1
+I0420 06:20:52.374476   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:52.446880   54312 main.go:141] libmachine: Using SSH client type: native
+I0420 06:20:52.446880   54312 main.go:141] libmachine: &{{{<nil> 0 [] [] []} docker [0x71a9e0] 0x71d520 <nil>  [] 0s} 127.0.0.1 38920 <nil> <nil>}
+I0420 06:20:52.446880   54312 main.go:141] libmachine: About to run SSH command:
+df --output=fstype / | tail -n 1
+I0420 06:20:52.576365   54312 main.go:141] libmachine: SSH cmd err, output: <nil>: overlay
+
+I0420 06:20:52.576365   54312 ubuntu.go:71] root file system type: overlay
+I0420 06:20:52.576365   54312 provision.go:314] Updating docker unit: /lib/systemd/system/docker.service ...
+I0420 06:20:52.583935   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:52.660907   54312 main.go:141] libmachine: Using SSH client type: native
+I0420 06:20:52.661435   54312 main.go:141] libmachine: &{{{<nil> 0 [] [] []} docker [0x71a9e0] 0x71d520 <nil>  [] 0s} 127.0.0.1 38920 <nil> <nil>}
+I0420 06:20:52.661435   54312 main.go:141] libmachine: About to run SSH command:
+sudo mkdir -p /lib/systemd/system && printf %s "[Unit]
+Description=Docker Application Container Engine
+Documentation=https://docs.docker.com
+BindsTo=containerd.service
+After=network-online.target firewalld.service containerd.service
+Wants=network-online.target
+Requires=docker.socket
+StartLimitBurst=3
+StartLimitIntervalSec=60
+
+[Service]
+Type=notify
+Restart=on-failure
+
+
+
+# This file is a systemd drop-in unit that inherits from the base dockerd configuration.
+# The base configuration already specifies an 'ExecStart=...' command. The first directive
+# here is to clear out that command inherited from the base configuration. Without this,
+# the command from the base configuration and the command specified here are treated as
+# a sequence of commands, which is not the desired behavior, nor is it valid -- systemd
+# will catch this invalid input and refuse to start the service with an error like:
+#  Service has more than one ExecStart= setting, which is only allowed for Type=oneshot services.
+
+# NOTE: default-ulimit=nofile is set to an arbitrary number for consistency with other
+# container runtimes. If left unlimited, it may result in OOM issues with MySQL.
+ExecStart=
+ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --default-ulimit=nofile=1048576:1048576 --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=docker --insecure-registry 10.96.0.0/12 
+ExecReload=/bin/kill -s HUP \$MAINPID
+
+# Having non-zero Limit*s causes performance problems due to accounting overhead
+# in the kernel. We recommend using cgroups to do container-local accounting.
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+
+# Uncomment TasksMax if your systemd version supports it.
+# Only systemd 226 and above support this version.
+TasksMax=infinity
+TimeoutStartSec=0
+
+# set delegate yes so that systemd does not reset the cgroups of docker containers
+Delegate=yes
+
+# kill only the docker process, not all processes in the cgroup
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
+" | sudo tee /lib/systemd/system/docker.service.new
+I0420 06:20:52.809866   54312 main.go:141] libmachine: SSH cmd err, output: <nil>: [Unit]
+Description=Docker Application Container Engine
+Documentation=https://docs.docker.com
+BindsTo=containerd.service
+After=network-online.target firewalld.service containerd.service
+Wants=network-online.target
+Requires=docker.socket
+StartLimitBurst=3
+StartLimitIntervalSec=60
+
+[Service]
+Type=notify
+Restart=on-failure
+
+
+
+# This file is a systemd drop-in unit that inherits from the base dockerd configuration.
+# The base configuration already specifies an 'ExecStart=...' command. The first directive
+# here is to clear out that command inherited from the base configuration. Without this,
+# the command from the base configuration and the command specified here are treated as
+# a sequence of commands, which is not the desired behavior, nor is it valid -- systemd
+# will catch this invalid input and refuse to start the service with an error like:
+#  Service has more than one ExecStart= setting, which is only allowed for Type=oneshot services.
+
+# NOTE: default-ulimit=nofile is set to an arbitrary number for consistency with other
+# container runtimes. If left unlimited, it may result in OOM issues with MySQL.
+ExecStart=
+ExecStart=/usr/bin/dockerd -H tcp://0.0.0.0:2376 -H unix:///var/run/docker.sock --default-ulimit=nofile=1048576:1048576 --tlsverify --tlscacert /etc/docker/ca.pem --tlscert /etc/docker/server.pem --tlskey /etc/docker/server-key.pem --label provider=docker --insecure-registry 10.96.0.0/12 
+ExecReload=/bin/kill -s HUP $MAINPID
+
+# Having non-zero Limit*s causes performance problems due to accounting overhead
+# in the kernel. We recommend using cgroups to do container-local accounting.
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+
+# Uncomment TasksMax if your systemd version supports it.
+# Only systemd 226 and above support this version.
+TasksMax=infinity
+TimeoutStartSec=0
+
+# set delegate yes so that systemd does not reset the cgroups of docker containers
+Delegate=yes
+
+# kill only the docker process, not all processes in the cgroup
+KillMode=process
+
+[Install]
+WantedBy=multi-user.target
+
+I0420 06:20:52.817227   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:52.892759   54312 main.go:141] libmachine: Using SSH client type: native
+I0420 06:20:52.892759   54312 main.go:141] libmachine: &{{{<nil> 0 [] [] []} docker [0x71a9e0] 0x71d520 <nil>  [] 0s} 127.0.0.1 38920 <nil> <nil>}
+I0420 06:20:52.892759   54312 main.go:141] libmachine: About to run SSH command:
+sudo diff -u /lib/systemd/system/docker.service /lib/systemd/system/docker.service.new || { sudo mv /lib/systemd/system/docker.service.new /lib/systemd/system/docker.service; sudo systemctl -f daemon-reload && sudo systemctl -f enable docker && sudo systemctl -f restart docker; }
+I0420 06:20:53.026361   54312 main.go:141] libmachine: SSH cmd err, output: <nil>: 
+I0420 06:20:53.026361   54312 machine.go:96] duration metric: took 1.806671s to provisionDockerMachine
+I0420 06:20:53.026361   54312 start.go:293] postStartSetup for "kube-jit-lab" (driver="docker")
+I0420 06:20:53.026361   54312 start.go:322] creating required directories: [/etc/kubernetes/addons /etc/kubernetes/manifests /var/tmp/minikube /var/lib/minikube /var/lib/minikube/certs /var/lib/minikube/images /var/lib/minikube/binaries /tmp/gvisor /usr/share/ca-certificates /etc/ssl/certs]
+I0420 06:20:53.028439   54312 ssh_runner.go:195] Run: sudo mkdir -p /etc/kubernetes/addons /etc/kubernetes/manifests /var/tmp/minikube /var/lib/minikube /var/lib/minikube/certs /var/lib/minikube/images /var/lib/minikube/binaries /tmp/gvisor /usr/share/ca-certificates /etc/ssl/certs
+I0420 06:20:53.036032   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:53.110938   54312 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:38920 SSHKeyPath:C:\Users\ShreeArryamanAS\.minikube\machines\kube-jit-lab\id_rsa Username:docker}
+I0420 06:20:53.216809   54312 ssh_runner.go:195] Run: cat /etc/os-release
+I0420 06:20:53.221439   54312 main.go:141] libmachine: Couldn't set key VERSION_CODENAME, no corresponding struct field found
+I0420 06:20:53.221439   54312 main.go:141] libmachine: Couldn't set key PRIVACY_POLICY_URL, no corresponding struct field found
+I0420 06:20:53.221439   54312 main.go:141] libmachine: Couldn't set key UBUNTU_CODENAME, no corresponding struct field found
+I0420 06:20:53.221439   54312 info.go:137] Remote host: Ubuntu 22.04.5 LTS
+I0420 06:20:53.221439   54312 filesync.go:126] Scanning C:\Users\ShreeArryamanAS\.minikube\addons for local assets ...
+I0420 06:20:53.221439   54312 filesync.go:126] Scanning C:\Users\ShreeArryamanAS\.minikube\files for local assets ...
+I0420 06:20:53.221944   54312 start.go:296] duration metric: took 195.5826ms for postStartSetup
+I0420 06:20:53.231606   54312 ssh_runner.go:195] Run: sh -c "df -h /var | awk 'NR==2{print $5}'"
+I0420 06:20:53.239943   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:53.318268   54312 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:38920 SSHKeyPath:C:\Users\ShreeArryamanAS\.minikube\machines\kube-jit-lab\id_rsa Username:docker}
+I0420 06:20:53.429727   54312 ssh_runner.go:195] Run: sh -c "df -BG /var | awk 'NR==2{print $4}'"
+I0420 06:20:53.437685   54312 fix.go:56] duration metric: took 2.3159262s for fixHost
+I0420 06:20:53.437685   54312 start.go:83] releasing machines lock for "kube-jit-lab", held for 2.3159262s
+I0420 06:20:53.450706   54312 cli_runner.go:164] Run: docker container inspect -f "{{range .NetworkSettings.Networks}}{{.IPAddress}},{{.GlobalIPv6Address}}{{end}}" kube-jit-lab
+I0420 06:20:53.538687   54312 ssh_runner.go:195] Run: curl.exe -sS -m 2 https://registry.k8s.io/
+I0420 06:20:53.542581   54312 ssh_runner.go:195] Run: cat /version.json
+I0420 06:20:53.548509   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:53.551152   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:20:53.621455   54312 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:38920 SSHKeyPath:C:\Users\ShreeArryamanAS\.minikube\machines\kube-jit-lab\id_rsa Username:docker}
+I0420 06:20:53.621455   54312 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:38920 SSHKeyPath:C:\Users\ShreeArryamanAS\.minikube\machines\kube-jit-lab\id_rsa Username:docker}
+W0420 06:20:53.711445   54312 start.go:867] [curl.exe -sS -m 2 https://registry.k8s.io/] failed: curl.exe -sS -m 2 https://registry.k8s.io/: Process exited with status 127
+stdout:
+
+stderr:
+bash: line 1: curl.exe: command not found
+I0420 06:20:53.768209   54312 ssh_runner.go:195] Run: systemctl --version
+I0420 06:20:53.782611   54312 ssh_runner.go:195] Run: sh -c "stat /etc/cni/net.d/*loopback.conf*"
+I0420 06:20:53.790705   54312 ssh_runner.go:195] Run: sudo find \etc\cni\net.d -maxdepth 1 -type f -name *loopback.conf* -not -name *.mk_disabled -exec sh -c "grep -q loopback {} && ( grep -q name {} || sudo sed -i '/"type": "loopback"/i \ \ \ \ "name": "loopback",' {} ) && sudo sed -i 's|"cniVersion": ".*"|"cniVersion": "1.0.0"|g' {}" ;
+W0420 06:20:53.800764   54312 start.go:439] unable to name loopback interface in configureRuntimes: unable to patch loopback cni config "/etc/cni/net.d/*loopback.conf*": sudo find \etc\cni\net.d -maxdepth 1 -type f -name *loopback.conf* -not -name *.mk_disabled -exec sh -c "grep -q loopback {} && ( grep -q name {} || sudo sed -i '/"type": "loopback"/i \ \ \ \ "name": "loopback",' {} ) && sudo sed -i 's|"cniVersion": ".*"|"cniVersion": "1.0.0"|g' {}" ;: Process exited with status 1
+stdout:
+
+stderr:
+find: '\\etc\\cni\\net.d': No such file or directory
+I0420 06:20:53.802355   54312 ssh_runner.go:195] Run: sudo find /etc/cni/net.d -maxdepth 1 -type f ( ( -name *bridge* -or -name *podman* ) -and -not -name *.mk_disabled ) -printf "%p, " -exec sh -c "sudo mv {} {}.mk_disabled" ;
+I0420 06:20:53.812609   54312 cni.go:259] no active bridge cni configs found in "/etc/cni/net.d" - nothing to disable
+I0420 06:20:53.812609   54312 start.go:495] detecting cgroup driver to use...
+I0420 06:20:53.812609   54312 detect.go:187] detected "cgroupfs" cgroup driver on host os
+I0420 06:20:53.812609   54312 ssh_runner.go:195] Run: /bin/bash -c "sudo mkdir -p /etc && printf %s "runtime-endpoint: unix:///run/containerd/containerd.sock
+" | sudo tee /etc/crictl.yaml"
+I0420 06:20:53.840564   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i -r 's|^( *)sandbox_image = .*$|\1sandbox_image = "registry.k8s.io/pause:3.10"|' /etc/containerd/config.toml"
+I0420 06:20:53.859723   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i -r 's|^( *)restrict_oom_score_adj = .*$|\1restrict_oom_score_adj = false|' /etc/containerd/config.toml"
+I0420 06:20:53.870284   54312 containerd.go:146] configuring containerd to use "cgroupfs" as cgroup driver...
+I0420 06:20:53.878248   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i -r 's|^( *)SystemdCgroup = .*$|\1SystemdCgroup = false|g' /etc/containerd/config.toml"
+I0420 06:20:53.896940   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i 's|"io.containerd.runtime.v1.linux"|"io.containerd.runc.v2"|g' /etc/containerd/config.toml"
+I0420 06:20:53.916353   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i '/systemd_cgroup/d' /etc/containerd/config.toml"
+I0420 06:20:53.936488   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i 's|"io.containerd.runc.v1"|"io.containerd.runc.v2"|g' /etc/containerd/config.toml"
+W0420 06:20:53.939518   54312 out.go:270] ! Failing to connect to https://registry.k8s.io/ from inside the minikube container
+W0420 06:20:53.939518   54312 out.go:270] * To pull new external images, you may need to configure a proxy: https://minikube.sigs.k8s.io/docs/reference/networking/proxy/
+I0420 06:20:53.957302   54312 ssh_runner.go:195] Run: sh -c "sudo rm -rf /etc/cni/net.mk"
+I0420 06:20:53.974870   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i -r 's|^( *)conf_dir = .*$|\1conf_dir = "/etc/cni/net.d"|g' /etc/containerd/config.toml"
+I0420 06:20:53.993420   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i '/^ *enable_unprivileged_ports = .*/d' /etc/containerd/config.toml"
+I0420 06:20:54.013527   54312 ssh_runner.go:195] Run: sh -c "sudo sed -i -r 's|^( *)\[plugins."io.containerd.grpc.v1.cri"\]|&\n\1  enable_unprivileged_ports = true|' /etc/containerd/config.toml"
+I0420 06:20:54.028545   54312 ssh_runner.go:195] Run: sudo sysctl net.bridge.bridge-nf-call-iptables
+I0420 06:20:54.040931   54312 ssh_runner.go:195] Run: sudo sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
+I0420 06:20:54.052488   54312 ssh_runner.go:195] Run: sudo systemctl daemon-reload
+I0420 06:20:54.145281   54312 ssh_runner.go:195] Run: sudo systemctl restart containerd
+I0420 06:21:04.421340   54312 ssh_runner.go:235] Completed: sudo systemctl restart containerd: (10.2760587s)
+I0420 06:21:04.421340   54312 start.go:495] detecting cgroup driver to use...
+I0420 06:21:04.421340   54312 detect.go:187] detected "cgroupfs" cgroup driver on host os
+I0420 06:21:04.424560   54312 ssh_runner.go:195] Run: sudo systemctl cat docker.service
+I0420 06:21:04.444118   54312 cruntime.go:279] skipping containerd shutdown because we are bound to it
+I0420 06:21:04.447298   54312 ssh_runner.go:195] Run: sudo systemctl is-active --quiet service crio
+I0420 06:21:04.461579   54312 ssh_runner.go:195] Run: /bin/bash -c "sudo mkdir -p /etc && printf %s "runtime-endpoint: unix:///var/run/cri-dockerd.sock
+" | sudo tee /etc/crictl.yaml"
+I0420 06:21:04.506684   54312 ssh_runner.go:195] Run: which cri-dockerd
+I0420 06:21:04.513747   54312 ssh_runner.go:195] Run: sudo mkdir -p /etc/systemd/system/cri-docker.service.d
+I0420 06:21:04.536137   54312 ssh_runner.go:362] scp memory --> /etc/systemd/system/cri-docker.service.d/10-cni.conf (190 bytes)
+I0420 06:21:04.572309   54312 ssh_runner.go:195] Run: sudo systemctl unmask docker.service
+I0420 06:21:04.649309   54312 ssh_runner.go:195] Run: sudo systemctl enable docker.socket
+I0420 06:21:04.734832   54312 docker.go:587] configuring docker to use "cgroupfs" as cgroup driver...
+I0420 06:21:04.734832   54312 ssh_runner.go:362] scp memory --> /etc/docker/daemon.json (130 bytes)
+I0420 06:21:04.773914   54312 ssh_runner.go:195] Run: sudo systemctl reset-failed docker
+I0420 06:21:04.803294   54312 ssh_runner.go:195] Run: sudo systemctl daemon-reload
+I0420 06:21:04.901392   54312 ssh_runner.go:195] Run: sudo systemctl restart docker
+I0420 06:21:13.481040   54312 ssh_runner.go:235] Completed: sudo systemctl restart docker: (8.5796474s)
+I0420 06:21:13.481556   54312 ssh_runner.go:195] Run: sudo systemctl is-active --quiet service cri-docker.socket
+I0420 06:21:13.514065   54312 ssh_runner.go:195] Run: sudo systemctl stop cri-docker.socket
+I0420 06:21:13.543830   54312 ssh_runner.go:195] Run: sudo systemctl is-active --quiet service cri-docker.service
+I0420 06:21:13.560054   54312 ssh_runner.go:195] Run: sudo systemctl unmask cri-docker.socket
+I0420 06:21:13.624518   54312 ssh_runner.go:195] Run: sudo systemctl enable cri-docker.socket
+I0420 06:21:13.704070   54312 ssh_runner.go:195] Run: sudo systemctl daemon-reload
+I0420 06:21:13.779264   54312 ssh_runner.go:195] Run: sudo systemctl restart cri-docker.socket
+I0420 06:21:13.836853   54312 ssh_runner.go:195] Run: sudo systemctl reset-failed cri-docker.service
+I0420 06:21:13.856677   54312 ssh_runner.go:195] Run: sudo systemctl daemon-reload
+I0420 06:21:13.949017   54312 ssh_runner.go:195] Run: sudo systemctl restart cri-docker.service
+I0420 06:21:14.071457   54312 ssh_runner.go:195] Run: sudo systemctl is-active --quiet service cri-docker.service
+I0420 06:21:14.098249   54312 start.go:542] Will wait 60s for socket path /var/run/cri-dockerd.sock
+I0420 06:21:14.126351   54312 ssh_runner.go:195] Run: stat /var/run/cri-dockerd.sock
+I0420 06:21:14.131704   54312 start.go:563] Will wait 60s for crictl version
+I0420 06:21:14.141603   54312 ssh_runner.go:195] Run: which crictl
+I0420 06:21:14.148584   54312 ssh_runner.go:195] Run: sudo /usr/bin/crictl version
+I0420 06:21:14.183387   54312 start.go:579] Version:  0.1.0
+RuntimeName:  docker
+RuntimeVersion:  28.1.1
+RuntimeApiVersion:  v1
+I0420 06:21:14.192376   54312 ssh_runner.go:195] Run: docker version --format {{.Server.Version}}
+I0420 06:21:14.223380   54312 ssh_runner.go:195] Run: docker version --format {{.Server.Version}}
+I0420 06:21:14.246517   54312 out.go:235] * Preparing Kubernetes v1.33.1 on Docker 28.1.1 ...
+I0420 06:21:14.254308   54312 cli_runner.go:164] Run: docker exec -t kube-jit-lab dig +short host.docker.internal
+I0420 06:21:14.402530   54312 network.go:96] got host ip for mount in container by digging dns: 192.168.65.254
+I0420 06:21:14.408358   54312 ssh_runner.go:195] Run: grep 192.168.65.254	host.minikube.internal$ /etc/hosts
+I0420 06:21:14.420692   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "8443/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:21:14.496238   54312 kubeadm.go:875] updating cluster {Name:kube-jit-lab KeepContext:false EmbedCerts:false MinikubeISO: KicBaseImage:gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b Memory:4096 CPUs:2 DiskSize:20000 Driver:docker HyperkitVpnKitSock: HyperkitVSockPorts:[] DockerEnv:[] ContainerVolumeMounts:[] InsecureRegistry:[] RegistryMirror:[] HostOnlyCIDR:192.168.59.1/24 HypervVirtualSwitch: HypervUseExternalSwitch:false HypervExternalAdapter: KVMNetwork:default KVMQemuURI:qemu:///system KVMGPU:false KVMHidden:false KVMNUMACount:1 APIServerPort:8443 DockerOpt:[] DisableDriverMounts:false NFSShare:[] NFSSharesRoot:/nfsshares UUID: NoVTXCheck:false DNSProxy:false HostDNSResolver:true HostOnlyNicType:virtio NatNicType:virtio SSHIPAddress: SSHUser:root SSHKey: SSHPort:22 KubernetesConfig:{KubernetesVersion:v1.33.1 ClusterName:kube-jit-lab Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:docker CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:} Nodes:[{Name: IP:192.168.58.2 Port:8443 KubernetesVersion:v1.33.1 ContainerRuntime:docker ControlPlane:true Worker:true}] Addons:map[] CustomAddonImages:map[] CustomAddonRegistries:map[] VerifyComponents:map[apiserver:true system_pods:true] StartHostTimeout:6m0s ScheduledStop:<nil> ExposedPorts:[] ListenAddress: Network: Subnet: MultiNodeRequested:true ExtraDisks:0 CertExpiration:26280h0m0s Mount:false MountString:C:\Users\ShreeArryamanAS:/minikube-host Mount9PVersion:9p2000.L MountGID:docker MountIP: MountMSize:262144 MountOptions:[] MountPort:0 MountType:9p MountUID:docker BinaryMirror: DisableOptimizations:false DisableMetrics:false CustomQemuFirmwarePath: SocketVMnetClientPath: SocketVMnetPath: StaticIP: SSHAuthSock: SSHAgentPID:0 GPUs: AutoPauseInterval:1m0s} ...
+I0420 06:21:14.496238   54312 preload.go:131] Checking if preload exists for k8s version v1.33.1 and runtime docker
+I0420 06:21:14.504356   54312 ssh_runner.go:195] Run: docker images --format {{.Repository}}:{{.Tag}}
+I0420 06:21:14.529440   54312 docker.go:702] Got preloaded images: -- stdout --
+registry.k8s.io/kube-controller-manager:v1.33.1
+registry.k8s.io/kube-apiserver:v1.33.1
+registry.k8s.io/kube-scheduler:v1.33.1
+registry.k8s.io/kube-proxy:v1.33.1
+kindest/kindnetd:v20250512-df8de77b
+registry.k8s.io/etcd:3.5.21-0
+registry.k8s.io/coredns/coredns:v1.12.0
+registry.k8s.io/pause:3.10
+gcr.io/k8s-minikube/storage-provisioner:v5
+
+-- /stdout --
+I0420 06:21:14.529440   54312 docker.go:632] Images already preloaded, skipping extraction
+I0420 06:21:14.540593   54312 ssh_runner.go:195] Run: docker images --format {{.Repository}}:{{.Tag}}
+I0420 06:21:14.568618   54312 docker.go:702] Got preloaded images: -- stdout --
+registry.k8s.io/kube-scheduler:v1.33.1
+registry.k8s.io/kube-controller-manager:v1.33.1
+registry.k8s.io/kube-apiserver:v1.33.1
+registry.k8s.io/kube-proxy:v1.33.1
+kindest/kindnetd:v20250512-df8de77b
+registry.k8s.io/etcd:3.5.21-0
+registry.k8s.io/coredns/coredns:v1.12.0
+registry.k8s.io/pause:3.10
+gcr.io/k8s-minikube/storage-provisioner:v5
+
+-- /stdout --
+I0420 06:21:14.568618   54312 cache_images.go:84] Images are preloaded, skipping loading
+I0420 06:21:14.568618   54312 kubeadm.go:926] updating node { 192.168.58.2 8443 v1.33.1 docker true true} ...
+I0420 06:21:14.568618   54312 kubeadm.go:938] kubelet [Unit]
+Wants=docker.socket
+
+[Service]
+ExecStart=
+ExecStart=/var/lib/minikube/binaries/v1.33.1/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --config=/var/lib/kubelet/config.yaml --hostname-override=kube-jit-lab --kubeconfig=/etc/kubernetes/kubelet.conf --node-ip=192.168.58.2
+
+[Install]
+ config:
+{KubernetesVersion:v1.33.1 ClusterName:kube-jit-lab Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:docker CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:}
+I0420 06:21:14.580463   54312 ssh_runner.go:195] Run: docker info --format {{.CgroupDriver}}
+I0420 06:21:14.717088   54312 cni.go:84] Creating CNI manager for ""
+I0420 06:21:14.717088   54312 cni.go:136] multinode detected (1 nodes found), recommending kindnet
+I0420 06:21:14.717088   54312 kubeadm.go:84] Using pod CIDR: 10.244.0.0/16
+I0420 06:21:14.717088   54312 kubeadm.go:189] kubeadm options: {CertDir:/var/lib/minikube/certs ServiceCIDR:10.96.0.0/12 PodSubnet:10.244.0.0/16 AdvertiseAddress:192.168.58.2 APIServerPort:8443 KubernetesVersion:v1.33.1 EtcdDataDir:/var/lib/minikube/etcd EtcdExtraArgs:map[] ClusterName:kube-jit-lab NodeName:kube-jit-lab DNSDomain:cluster.local CRISocket:/var/run/cri-dockerd.sock ImageRepository: ComponentOptions:[{Component:apiServer ExtraArgs:map[enable-admission-plugins:NamespaceLifecycle,LimitRanger,ServiceAccount,DefaultStorageClass,DefaultTolerationSeconds,NodeRestriction,MutatingAdmissionWebhook,ValidatingAdmissionWebhook,ResourceQuota] Pairs:map[certSANs:["127.0.0.1", "localhost", "192.168.58.2"]]} {Component:controllerManager ExtraArgs:map[allocate-node-cidrs:true leader-elect:false] Pairs:map[]} {Component:scheduler ExtraArgs:map[leader-elect:false] Pairs:map[]}] FeatureArgs:map[] NodeIP:192.168.58.2 CgroupDriver:cgroupfs ClientCAFile:/var/lib/minikube/certs/ca.crt StaticPodPath:/etc/kubernetes/manifests ControlPlaneAddress:control-plane.minikube.internal KubeProxyOptions:map[] ResolvConfSearchRegression:false KubeletConfigOpts:map[containerRuntimeEndpoint:unix:///var/run/cri-dockerd.sock hairpinMode:hairpin-veth runtimeRequestTimeout:15m] PrependCriSocketUnix:true}
+I0420 06:21:14.717088   54312 kubeadm.go:195] kubeadm config:
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: InitConfiguration
+localAPIEndpoint:
+  advertiseAddress: 192.168.58.2
+  bindPort: 8443
+bootstrapTokens:
+  - groups:
+      - system:bootstrappers:kubeadm:default-node-token
+    ttl: 24h0m0s
+    usages:
+      - signing
+      - authentication
+nodeRegistration:
+  criSocket: unix:///var/run/cri-dockerd.sock
+  name: "kube-jit-lab"
+  kubeletExtraArgs:
+    - name: "node-ip"
+      value: "192.168.58.2"
+  taints: []
+---
+apiVersion: kubeadm.k8s.io/v1beta4
+kind: ClusterConfiguration
+apiServer:
+  certSANs: ["127.0.0.1", "localhost", "192.168.58.2"]
+  extraArgs:
+    - name: "enable-admission-plugins"
+      value: "NamespaceLifecycle,LimitRanger,ServiceAccount,DefaultStorageClass,DefaultTolerationSeconds,NodeRestriction,MutatingAdmissionWebhook,ValidatingAdmissionWebhook,ResourceQuota"
+controllerManager:
+  extraArgs:
+    - name: "allocate-node-cidrs"
+      value: "true"
+    - name: "leader-elect"
+      value: "false"
+scheduler:
+  extraArgs:
+    - name: "leader-elect"
+      value: "false"
+certificatesDir: /var/lib/minikube/certs
+clusterName: mk
+controlPlaneEndpoint: control-plane.minikube.internal:8443
+etcd:
+  local:
+    dataDir: /var/lib/minikube/etcd
+    extraArgs:
+      - name: "proxy-refresh-interval"
+        value: "70000"
+kubernetesVersion: v1.33.1
+networking:
+  dnsDomain: cluster.local
+  podSubnet: "10.244.0.0/16"
+  serviceSubnet: 10.96.0.0/12
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+authentication:
+  x509:
+    clientCAFile: /var/lib/minikube/certs/ca.crt
+cgroupDriver: cgroupfs
+containerRuntimeEndpoint: unix:///var/run/cri-dockerd.sock
+hairpinMode: hairpin-veth
+runtimeRequestTimeout: 15m
+clusterDomain: "cluster.local"
+# disable disk resource management by default
+imageGCHighThresholdPercent: 100
+evictionHard:
+  nodefs.available: "0%"
+  nodefs.inodesFree: "0%"
+  imagefs.available: "0%"
+failSwapOn: false
+staticPodPath: /etc/kubernetes/manifests
+---
+apiVersion: kubeproxy.config.k8s.io/v1alpha1
+kind: KubeProxyConfiguration
+clusterCIDR: "10.244.0.0/16"
+metricsBindAddress: 0.0.0.0:10249
+conntrack:
+  maxPerCore: 0
+# Skip setting "net.netfilter.nf_conntrack_tcp_timeout_established"
+  tcpEstablishedTimeout: 0s
+# Skip setting "net.netfilter.nf_conntrack_tcp_timeout_close"
+  tcpCloseWaitTimeout: 0s
+
+I0420 06:21:14.719685   54312 ssh_runner.go:195] Run: sudo ls /var/lib/minikube/binaries/v1.33.1
+I0420 06:21:14.735738   54312 binaries.go:44] Found k8s binaries, skipping transfer
+I0420 06:21:14.738309   54312 ssh_runner.go:195] Run: sudo mkdir -p /etc/systemd/system/kubelet.service.d /lib/systemd/system /var/tmp/minikube
+I0420 06:21:14.797567   54312 ssh_runner.go:362] scp memory --> /etc/systemd/system/kubelet.service.d/10-kubeadm.conf (311 bytes)
+I0420 06:21:14.897077   54312 ssh_runner.go:362] scp memory --> /lib/systemd/system/kubelet.service (352 bytes)
+I0420 06:21:14.997414   54312 ssh_runner.go:362] scp memory --> /var/tmp/minikube/kubeadm.yaml.new (2290 bytes)
+I0420 06:21:15.101471   54312 ssh_runner.go:195] Run: grep 192.168.58.2	control-plane.minikube.internal$ /etc/hosts
+I0420 06:21:15.110745   54312 ssh_runner.go:195] Run: sudo systemctl daemon-reload
+I0420 06:21:15.293382   54312 ssh_runner.go:195] Run: sudo systemctl start kubelet
+I0420 06:21:15.334801   54312 certs.go:68] Setting up C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab for IP: 192.168.58.2
+I0420 06:21:15.334801   54312 certs.go:194] generating shared ca certs ...
+I0420 06:21:15.334801   54312 certs.go:226] acquiring lock for ca certs: {Name:mk87ac27d2417c7589a77493306e66d5a57b4571 Clock:{} Delay:500ms Timeout:1m0s Cancel:<nil>}
+I0420 06:21:15.336323   54312 certs.go:235] skipping valid "minikubeCA" ca cert: C:\Users\ShreeArryamanAS\.minikube\ca.key
+I0420 06:21:15.336911   54312 certs.go:235] skipping valid "proxyClientCA" ca cert: C:\Users\ShreeArryamanAS\.minikube\proxy-client-ca.key
+I0420 06:21:15.336911   54312 certs.go:256] generating profile certs ...
+I0420 06:21:15.337431   54312 certs.go:359] skipping valid signed profile cert regeneration for "minikube-user": C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab\client.key
+I0420 06:21:15.337431   54312 certs.go:359] skipping valid signed profile cert regeneration for "minikube": C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab\apiserver.key.c82f53a3
+I0420 06:21:15.337431   54312 certs.go:359] skipping valid signed profile cert regeneration for "aggregator": C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab\proxy-client.key
+I0420 06:21:15.338536   54312 certs.go:484] found cert: C:\Users\ShreeArryamanAS\.minikube\certs\ca-key.pem (1675 bytes)
+I0420 06:21:15.338536   54312 certs.go:484] found cert: C:\Users\ShreeArryamanAS\.minikube\certs\ca.pem (1103 bytes)
+I0420 06:21:15.338961   54312 certs.go:484] found cert: C:\Users\ShreeArryamanAS\.minikube\certs\cert.pem (1147 bytes)
+I0420 06:21:15.338961   54312 certs.go:484] found cert: C:\Users\ShreeArryamanAS\.minikube\certs\key.pem (1679 bytes)
+I0420 06:21:15.340013   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\ca.crt --> /var/lib/minikube/certs/ca.crt (1111 bytes)
+I0420 06:21:15.543560   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\ca.key --> /var/lib/minikube/certs/ca.key (1675 bytes)
+I0420 06:21:15.785464   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\proxy-client-ca.crt --> /var/lib/minikube/certs/proxy-client-ca.crt (1119 bytes)
+I0420 06:21:16.000172   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\proxy-client-ca.key --> /var/lib/minikube/certs/proxy-client-ca.key (1675 bytes)
+I0420 06:21:16.181193   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab\apiserver.crt --> /var/lib/minikube/certs/apiserver.crt (1419 bytes)
+I0420 06:21:16.377934   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab\apiserver.key --> /var/lib/minikube/certs/apiserver.key (1675 bytes)
+I0420 06:21:16.565233   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab\proxy-client.crt --> /var/lib/minikube/certs/proxy-client.crt (1147 bytes)
+I0420 06:21:16.717290   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\profiles\kube-jit-lab\proxy-client.key --> /var/lib/minikube/certs/proxy-client.key (1679 bytes)
+I0420 06:21:16.811496   54312 ssh_runner.go:362] scp C:\Users\ShreeArryamanAS\.minikube\ca.crt --> /usr/share/ca-certificates/minikubeCA.pem (1111 bytes)
+I0420 06:21:16.909697   54312 ssh_runner.go:362] scp memory --> /var/lib/minikube/kubeconfig (738 bytes)
+I0420 06:21:16.976454   54312 ssh_runner.go:195] Run: openssl version
+I0420 06:21:16.987325   54312 ssh_runner.go:195] Run: sudo /bin/bash -c "test -s /usr/share/ca-certificates/minikubeCA.pem && ln -fs /usr/share/ca-certificates/minikubeCA.pem /etc/ssl/certs/minikubeCA.pem"
+I0420 06:21:17.006693   54312 ssh_runner.go:195] Run: ls -la /usr/share/ca-certificates/minikubeCA.pem
+I0420 06:21:17.012770   54312 certs.go:528] hashing: -rw-r--r-- 1 root root 1111 Oct 21 10:22 /usr/share/ca-certificates/minikubeCA.pem
+I0420 06:21:17.023891   54312 ssh_runner.go:195] Run: openssl x509 -hash -noout -in /usr/share/ca-certificates/minikubeCA.pem
+I0420 06:21:17.038531   54312 ssh_runner.go:195] Run: sudo /bin/bash -c "test -L /etc/ssl/certs/b5213941.0 || ln -fs /etc/ssl/certs/minikubeCA.pem /etc/ssl/certs/b5213941.0"
+I0420 06:21:17.087219   54312 ssh_runner.go:195] Run: stat /var/lib/minikube/certs/apiserver-kubelet-client.crt
+I0420 06:21:17.106125   54312 ssh_runner.go:195] Run: openssl x509 -noout -in /var/lib/minikube/certs/apiserver-etcd-client.crt -checkend 86400
+I0420 06:21:17.145456   54312 ssh_runner.go:195] Run: openssl x509 -noout -in /var/lib/minikube/certs/apiserver-kubelet-client.crt -checkend 86400
+I0420 06:21:17.174413   54312 ssh_runner.go:195] Run: openssl x509 -noout -in /var/lib/minikube/certs/etcd/server.crt -checkend 86400
+I0420 06:21:17.198505   54312 ssh_runner.go:195] Run: openssl x509 -noout -in /var/lib/minikube/certs/etcd/healthcheck-client.crt -checkend 86400
+I0420 06:21:17.256129   54312 ssh_runner.go:195] Run: openssl x509 -noout -in /var/lib/minikube/certs/etcd/peer.crt -checkend 86400
+I0420 06:21:17.279692   54312 ssh_runner.go:195] Run: openssl x509 -noout -in /var/lib/minikube/certs/front-proxy-client.crt -checkend 86400
+I0420 06:21:17.332220   54312 kubeadm.go:392] StartCluster: {Name:kube-jit-lab KeepContext:false EmbedCerts:false MinikubeISO: KicBaseImage:gcr.io/k8s-minikube/kicbase:v0.0.47@sha256:6ed579c9292b4370177b7ef3c42cc4b4a6dcd0735a1814916cbc22c8bf38412b Memory:4096 CPUs:2 DiskSize:20000 Driver:docker HyperkitVpnKitSock: HyperkitVSockPorts:[] DockerEnv:[] ContainerVolumeMounts:[] InsecureRegistry:[] RegistryMirror:[] HostOnlyCIDR:192.168.59.1/24 HypervVirtualSwitch: HypervUseExternalSwitch:false HypervExternalAdapter: KVMNetwork:default KVMQemuURI:qemu:///system KVMGPU:false KVMHidden:false KVMNUMACount:1 APIServerPort:8443 DockerOpt:[] DisableDriverMounts:false NFSShare:[] NFSSharesRoot:/nfsshares UUID: NoVTXCheck:false DNSProxy:false HostDNSResolver:true HostOnlyNicType:virtio NatNicType:virtio SSHIPAddress: SSHUser:root SSHKey: SSHPort:22 KubernetesConfig:{KubernetesVersion:v1.33.1 ClusterName:kube-jit-lab Namespace:default APIServerHAVIP: APIServerName:minikubeCA APIServerNames:[] APIServerIPs:[] DNSDomain:cluster.local ContainerRuntime:docker CRISocket: NetworkPlugin:cni FeatureGates: ServiceCIDR:10.96.0.0/12 ImageRepository: LoadBalancerStartIP: LoadBalancerEndIP: CustomIngressCert: RegistryAliases: ExtraOptions:[] ShouldLoadCachedImages:true EnableDefaultCNI:false CNI:} Nodes:[{Name: IP:192.168.58.2 Port:8443 KubernetesVersion:v1.33.1 ContainerRuntime:docker ControlPlane:true Worker:true}] Addons:map[] CustomAddonImages:map[] CustomAddonRegistries:map[] VerifyComponents:map[apiserver:true system_pods:true] StartHostTimeout:6m0s ScheduledStop:<nil> ExposedPorts:[] ListenAddress: Network: Subnet: MultiNodeRequested:true ExtraDisks:0 CertExpiration:26280h0m0s Mount:false MountString:C:\Users\ShreeArryamanAS:/minikube-host Mount9PVersion:9p2000.L MountGID:docker MountIP: MountMSize:262144 MountOptions:[] MountPort:0 MountType:9p MountUID:docker BinaryMirror: DisableOptimizations:false DisableMetrics:false CustomQemuFirmwarePath: SocketVMnetClientPath: SocketVMnetPath: StaticIP: SSHAuthSock: SSHAgentPID:0 GPUs: AutoPauseInterval:1m0s}
+I0420 06:21:17.342896   54312 ssh_runner.go:195] Run: docker ps --filter status=paused --filter=name=k8s_.*_(kube-system)_ --format={{.ID}}
+I0420 06:21:17.439445   54312 ssh_runner.go:195] Run: sudo ls /var/lib/kubelet/kubeadm-flags.env /var/lib/kubelet/config.yaml /var/lib/minikube/etcd
+I0420 06:21:17.451645   54312 kubeadm.go:408] found existing configuration files, will attempt cluster restart
+I0420 06:21:17.463319   54312 kubeadm.go:589] restartPrimaryControlPlane start ...
+I0420 06:21:17.464876   54312 ssh_runner.go:195] Run: sudo test -d /data/minikube
+I0420 06:21:17.518357   54312 kubeadm.go:130] /data/minikube skipping compat symlinks: sudo test -d /data/minikube: Process exited with status 1
+stdout:
+
+stderr:
+I0420 06:21:17.533273   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "8443/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:21:17.618855   54312 kubeconfig.go:47] verify endpoint returned: get endpoint: "kube-jit-lab" does not appear in C:\Users\ShreeArryamanAS\.kube\config
+I0420 06:21:17.619384   54312 kubeconfig.go:62] C:\Users\ShreeArryamanAS\.kube\config needs updating (will repair): [kubeconfig missing "kube-jit-lab" cluster setting kubeconfig missing "kube-jit-lab" context setting]
+I0420 06:21:17.619934   54312 lock.go:35] WriteFile acquiring C:\Users\ShreeArryamanAS\.kube\config: {Name:mk43374794785bd8cd8b039d37d43f49dbc64bc4 Clock:{} Delay:500ms Timeout:1m0s Cancel:<nil>}
+I0420 06:21:17.652715   54312 ssh_runner.go:195] Run: sudo diff -u /var/tmp/minikube/kubeadm.yaml /var/tmp/minikube/kubeadm.yaml.new
+I0420 06:21:17.667762   54312 kubeadm.go:626] The running cluster does not require reconfiguration: 127.0.0.1
+I0420 06:21:17.667762   54312 kubeadm.go:593] duration metric: took 204.4433ms to restartPrimaryControlPlane
+I0420 06:21:17.667762   54312 kubeadm.go:394] duration metric: took 335.5421ms to StartCluster
+I0420 06:21:17.667762   54312 settings.go:142] acquiring lock: {Name:mk08d2bc638606c8836b236d68d28dd4cb4a739c Clock:{} Delay:500ms Timeout:1m0s Cancel:<nil>}
+I0420 06:21:17.667762   54312 settings.go:150] Updating kubeconfig:  C:\Users\ShreeArryamanAS\.kube\config
+I0420 06:21:17.670932   54312 lock.go:35] WriteFile acquiring C:\Users\ShreeArryamanAS\.kube\config: {Name:mk43374794785bd8cd8b039d37d43f49dbc64bc4 Clock:{} Delay:500ms Timeout:1m0s Cancel:<nil>}
+I0420 06:21:17.672433   54312 config.go:182] Loaded profile config "kube-jit-lab": Driver=docker, ContainerRuntime=docker, KubernetesVersion=v1.33.1
+I0420 06:21:17.672810   54312 start.go:235] Will wait 6m0s for node &{Name: IP:192.168.58.2 Port:8443 KubernetesVersion:v1.33.1 ContainerRuntime:docker ControlPlane:true Worker:true}
+I0420 06:21:17.673837   54312 addons.go:511] enable addons start: toEnable=map[ambassador:false amd-gpu-device-plugin:false auto-pause:false cloud-spanner:false csi-hostpath-driver:false dashboard:false default-storageclass:true efk:false freshpod:false gcp-auth:false gvisor:false headlamp:false inaccel:false ingress:false ingress-dns:false inspektor-gadget:false istio:false istio-provisioner:false kong:false kubeflow:false kubevirt:false logviewer:false metallb:false metrics-server:false nvidia-device-plugin:false nvidia-driver-installer:false nvidia-gpu-device-plugin:false olm:false pod-security-policy:false portainer:false registry:false registry-aliases:false registry-creds:false storage-provisioner:true storage-provisioner-gluster:false storage-provisioner-rancher:false volcano:false volumesnapshots:false yakd:false]
+I0420 06:21:17.674722   54312 addons.go:69] Setting default-storageclass=true in profile "kube-jit-lab"
+I0420 06:21:17.674722   54312 addons.go:69] Setting storage-provisioner=true in profile "kube-jit-lab"
+I0420 06:21:17.674722   54312 out.go:177] * Verifying Kubernetes components...
+I0420 06:21:17.675418   54312 addons_storage_classes.go:33] enableOrDisableStorageClasses default-storageclass=true on "kube-jit-lab"
+I0420 06:21:17.675930   54312 addons.go:238] Setting addon storage-provisioner=true in "kube-jit-lab"
+I0420 06:21:17.676548   54312 host.go:66] Checking if "kube-jit-lab" exists ...
+I0420 06:21:17.680774   54312 ssh_runner.go:195] Run: sudo systemctl daemon-reload
+I0420 06:21:17.708249   54312 cli_runner.go:164] Run: docker container inspect kube-jit-lab --format={{.State.Status}}
+I0420 06:21:17.708869   54312 cli_runner.go:164] Run: docker container inspect kube-jit-lab --format={{.State.Status}}
+I0420 06:21:17.810469   54312 out.go:177]   - Using image gcr.io/k8s-minikube/storage-provisioner:v5
+I0420 06:21:17.810984   54312 addons.go:435] installing /etc/kubernetes/addons/storage-provisioner.yaml
+I0420 06:21:17.810984   54312 ssh_runner.go:362] scp memory --> /etc/kubernetes/addons/storage-provisioner.yaml (2676 bytes)
+I0420 06:21:17.812679   54312 addons.go:238] Setting addon default-storageclass=true in "kube-jit-lab"
+I0420 06:21:17.812679   54312 host.go:66] Checking if "kube-jit-lab" exists ...
+I0420 06:21:17.826098   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:21:17.839498   54312 cli_runner.go:164] Run: docker container inspect kube-jit-lab --format={{.State.Status}}
+I0420 06:21:17.879877   54312 ssh_runner.go:195] Run: sudo systemctl start kubelet
+I0420 06:21:17.926105   54312 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:38920 SSHKeyPath:C:\Users\ShreeArryamanAS\.minikube\machines\kube-jit-lab\id_rsa Username:docker}
+I0420 06:21:17.928332   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "8443/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:21:17.935307   54312 addons.go:435] installing /etc/kubernetes/addons/storageclass.yaml
+I0420 06:21:17.935307   54312 ssh_runner.go:362] scp storageclass/storageclass.yaml --> /etc/kubernetes/addons/storageclass.yaml (271 bytes)
+I0420 06:21:17.948487   54312 cli_runner.go:164] Run: docker container inspect -f "'{{(index (index .NetworkSettings.Ports "22/tcp") 0).HostPort}}'" kube-jit-lab
+I0420 06:21:18.022326   54312 api_server.go:52] waiting for apiserver process to appear ...
+I0420 06:21:18.025599   54312 ssh_runner.go:195] Run: sudo pgrep -xnf kube-apiserver.*minikube.*
+I0420 06:21:18.044150   54312 sshutil.go:53] new ssh client: &{IP:127.0.0.1 Port:38920 SSHKeyPath:C:\Users\ShreeArryamanAS\.minikube\machines\kube-jit-lab\id_rsa Username:docker}
+I0420 06:21:18.046311   54312 api_server.go:72] duration metric: took 373.5001ms to wait for apiserver process to appear ...
+I0420 06:21:18.046311   54312 api_server.go:88] waiting for apiserver healthz status ...
+I0420 06:21:18.047338   54312 api_server.go:253] Checking apiserver healthz at https://127.0.0.1:38140/healthz ...
+I0420 06:21:18.064951   54312 ssh_runner.go:195] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.33.1/kubectl apply -f /etc/kubernetes/addons/storage-provisioner.yaml
+I0420 06:21:18.196010   54312 ssh_runner.go:195] Run: sudo KUBECONFIG=/var/lib/minikube/kubeconfig /var/lib/minikube/binaries/v1.33.1/kubectl apply -f /etc/kubernetes/addons/storageclass.yaml
+I0420 06:21:18.535231   54312 api_server.go:279] https://127.0.0.1:38140/healthz returned 500:
+[+]ping ok
+[+]log ok
+[-]etcd failed: reason withheld
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[-]poststarthook/start-apiextensions-controllers failed: reason withheld
+[-]poststarthook/crd-informer-synced failed: reason withheld
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[-]poststarthook/start-service-ip-repair-controllers failed: reason withheld
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[-]poststarthook/priority-and-fairness-config-producer failed: reason withheld
+[-]poststarthook/bootstrap-controller failed: reason withheld
+[-]poststarthook/start-kubernetes-service-cidr-controller failed: reason withheld
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[-]poststarthook/apiservice-registration-controller failed: reason withheld
+[-]poststarthook/apiservice-discovery-controller failed: reason withheld
+[+]poststarthook/kube-apiserver-autoregistration ok
+[-]autoregister-completion failed: reason withheld
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+W0420 06:21:18.535231   54312 api_server.go:103] status: https://127.0.0.1:38140/healthz returned error 500:
+[+]ping ok
+[+]log ok
+[-]etcd failed: reason withheld
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[-]poststarthook/start-apiextensions-controllers failed: reason withheld
+[-]poststarthook/crd-informer-synced failed: reason withheld
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[-]poststarthook/start-service-ip-repair-controllers failed: reason withheld
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[-]poststarthook/priority-and-fairness-config-producer failed: reason withheld
+[-]poststarthook/bootstrap-controller failed: reason withheld
+[-]poststarthook/start-kubernetes-service-cidr-controller failed: reason withheld
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[-]poststarthook/apiservice-registration-controller failed: reason withheld
+[-]poststarthook/apiservice-discovery-controller failed: reason withheld
+[+]poststarthook/kube-apiserver-autoregistration ok
+[-]autoregister-completion failed: reason withheld
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+I0420 06:21:18.546733   54312 api_server.go:253] Checking apiserver healthz at https://127.0.0.1:38140/healthz ...
+I0420 06:21:18.587497   54312 api_server.go:279] https://127.0.0.1:38140/healthz returned 500:
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[-]poststarthook/start-apiextensions-controllers failed: reason withheld
+[-]poststarthook/crd-informer-synced failed: reason withheld
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[-]poststarthook/start-service-ip-repair-controllers failed: reason withheld
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[-]poststarthook/priority-and-fairness-config-producer failed: reason withheld
+[-]poststarthook/bootstrap-controller failed: reason withheld
+[-]poststarthook/start-kubernetes-service-cidr-controller failed: reason withheld
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[-]poststarthook/apiservice-registration-controller failed: reason withheld
+[-]poststarthook/apiservice-discovery-controller failed: reason withheld
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+W0420 06:21:18.587497   54312 api_server.go:103] status: https://127.0.0.1:38140/healthz returned error 500:
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[-]poststarthook/start-apiextensions-controllers failed: reason withheld
+[-]poststarthook/crd-informer-synced failed: reason withheld
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[-]poststarthook/start-service-ip-repair-controllers failed: reason withheld
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[-]poststarthook/priority-and-fairness-config-producer failed: reason withheld
+[-]poststarthook/bootstrap-controller failed: reason withheld
+[-]poststarthook/start-kubernetes-service-cidr-controller failed: reason withheld
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[-]poststarthook/apiservice-registration-controller failed: reason withheld
+[-]poststarthook/apiservice-discovery-controller failed: reason withheld
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+I0420 06:21:18.943767   54312 out.go:177] * Enabled addons: storage-provisioner, default-storageclass
+I0420 06:21:18.944282   54312 addons.go:514] duration metric: took 1.271472s for enable addons: enabled=[storage-provisioner default-storageclass]
+I0420 06:21:19.046551   54312 api_server.go:253] Checking apiserver healthz at https://127.0.0.1:38140/healthz ...
+I0420 06:21:19.048107   54312 api_server.go:279] https://127.0.0.1:38140/healthz returned 500:
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+W0420 06:21:19.048107   54312 api_server.go:103] status: https://127.0.0.1:38140/healthz returned error 500:
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[-]poststarthook/scheduling/bootstrap-system-priority-classes failed: reason withheld
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+I0420 06:21:19.549441   54312 api_server.go:253] Checking apiserver healthz at https://127.0.0.1:38140/healthz ...
+I0420 06:21:19.553705   54312 api_server.go:279] https://127.0.0.1:38140/healthz returned 500:
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[+]poststarthook/scheduling/bootstrap-system-priority-classes ok
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+W0420 06:21:19.553705   54312 api_server.go:103] status: https://127.0.0.1:38140/healthz returned error 500:
+[+]ping ok
+[+]log ok
+[+]etcd ok
+[+]poststarthook/start-apiserver-admission-initializer ok
+[+]poststarthook/generic-apiserver-start-informers ok
+[+]poststarthook/priority-and-fairness-config-consumer ok
+[+]poststarthook/priority-and-fairness-filter ok
+[+]poststarthook/storage-object-count-tracker-hook ok
+[+]poststarthook/start-apiextensions-informers ok
+[+]poststarthook/start-apiextensions-controllers ok
+[+]poststarthook/crd-informer-synced ok
+[+]poststarthook/start-system-namespaces-controller ok
+[+]poststarthook/start-cluster-authentication-info-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-controller ok
+[+]poststarthook/start-kube-apiserver-identity-lease-garbage-collector ok
+[+]poststarthook/start-legacy-token-tracking-controller ok
+[+]poststarthook/start-service-ip-repair-controllers ok
+[-]poststarthook/rbac/bootstrap-roles failed: reason withheld
+[+]poststarthook/scheduling/bootstrap-system-priority-classes ok
+[+]poststarthook/priority-and-fairness-config-producer ok
+[+]poststarthook/bootstrap-controller ok
+[+]poststarthook/start-kubernetes-service-cidr-controller ok
+[+]poststarthook/aggregator-reload-proxy-client-cert ok
+[+]poststarthook/start-kube-aggregator-informers ok
+[+]poststarthook/apiservice-status-local-available-controller ok
+[+]poststarthook/apiservice-status-remote-available-controller ok
+[+]poststarthook/apiservice-registration-controller ok
+[+]poststarthook/apiservice-discovery-controller ok
+[+]poststarthook/kube-apiserver-autoregistration ok
+[+]autoregister-completion ok
+[+]poststarthook/apiservice-openapi-controller ok
+[+]poststarthook/apiservice-openapiv3-controller ok
+healthz check failed
+I0420 06:21:20.046589   54312 api_server.go:253] Checking apiserver healthz at https://127.0.0.1:38140/healthz ...
+I0420 06:21:20.050817   54312 api_server.go:279] https://127.0.0.1:38140/healthz returned 200:
+ok
+I0420 06:21:20.057297   54312 api_server.go:141] control plane version: v1.33.1
+I0420 06:21:20.057297   54312 api_server.go:131] duration metric: took 2.0109865s to wait for apiserver health ...
+I0420 06:21:20.057297   54312 system_pods.go:43] waiting for kube-system pods to appear ...
+I0420 06:21:20.066423   54312 system_pods.go:59] 9 kube-system pods found
+I0420 06:21:20.066423   54312 system_pods.go:61] "coredns-674b8bbfcf-6jn6m" [8c411f44-a732-4e1e-a4bc-182859d2a9bd] Running / Ready:ContainersNotReady (containers with unready status: [coredns]) / ContainersReady:ContainersNotReady (containers with unready status: [coredns])
+I0420 06:21:20.066423   54312 system_pods.go:61] "coredns-674b8bbfcf-bs5t9" [e037d3f9-1a22-4e6d-bb4d-720cf2bec1f7] Running / Ready:ContainersNotReady (containers with unready status: [coredns]) / ContainersReady:ContainersNotReady (containers with unready status: [coredns])
+I0420 06:21:20.066423   54312 system_pods.go:61] "etcd-kube-jit-lab" [c411ff0e-83e6-49d3-b724-5922d4de45e0] Running / Ready:ContainersNotReady (containers with unready status: [etcd]) / ContainersReady:ContainersNotReady (containers with unready status: [etcd])
+I0420 06:21:20.066423   54312 system_pods.go:61] "kindnet-v9prz" [d2b137c6-630b-48f2-bdca-ef365ebab156] Running
+I0420 06:21:20.066423   54312 system_pods.go:61] "kube-apiserver-kube-jit-lab" [81ab7583-d612-4cda-ba1c-5dd8ff1c8e59] Running / Ready:ContainersNotReady (containers with unready status: [kube-apiserver]) / ContainersReady:ContainersNotReady (containers with unready status: [kube-apiserver])
+I0420 06:21:20.066423   54312 system_pods.go:61] "kube-controller-manager-kube-jit-lab" [14fc2184-6357-4d86-a74c-813813983a28] Running / Ready:ContainersNotReady (containers with unready status: [kube-controller-manager]) / ContainersReady:ContainersNotReady (containers with unready status: [kube-controller-manager])
+I0420 06:21:20.066423   54312 system_pods.go:61] "kube-proxy-j8xcq" [ace43963-938a-4597-8b4d-3d90531a1ced] Running
+I0420 06:21:20.066423   54312 system_pods.go:61] "kube-scheduler-kube-jit-lab" [93b7e23f-563e-477b-bc12-384ad5ed3cda] Running / Ready:ContainersNotReady (containers with unready status: [kube-scheduler]) / ContainersReady:ContainersNotReady (containers with unready status: [kube-scheduler])
+I0420 06:21:20.066423   54312 system_pods.go:61] "storage-provisioner" [cf7570a2-0f0c-4a25-924d-ab648f16c355] Pending
+I0420 06:21:20.066423   54312 system_pods.go:74] duration metric: took 9.1261ms to wait for pod list to return data ...
+I0420 06:21:20.066423   54312 kubeadm.go:578] duration metric: took 2.3936127s to wait for: map[apiserver:true system_pods:true]
+I0420 06:21:20.066423   54312 node_conditions.go:102] verifying NodePressure condition ...
+I0420 06:21:20.069760   54312 node_conditions.go:122] node storage ephemeral capacity is 1055762868Ki
+I0420 06:21:20.069760   54312 node_conditions.go:123] node cpu capacity is 4
+I0420 06:21:20.070503   54312 node_conditions.go:105] duration metric: took 4.0798ms to run NodePressure ...
+I0420 06:21:20.070503   54312 start.go:241] waiting for startup goroutines ...
+I0420 06:21:20.070503   54312 start.go:246] waiting for cluster config update ...
+I0420 06:21:20.070503   54312 start.go:255] writing updated cluster config ...
+I0420 06:21:20.077093   54312 ssh_runner.go:195] Run: rm -f paused
+I0420 06:21:20.228381   54312 start.go:607] kubectl: 1.33.3, cluster: 1.33.1 (minor skew: 0)
+I0420 06:21:20.229394   54312 out.go:177] * Done! kubectl is now configured to use "kube-jit-lab" cluster and "default" namespace by default
+
+

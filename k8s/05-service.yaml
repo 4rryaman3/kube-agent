@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-agent
+  namespace: kube-agent
+spec:
+  type: ClusterIP
+  selector:
+    app: kube-agent
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080
+
