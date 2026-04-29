@@ -70,7 +70,7 @@ def write_django_env(
         )
     response = config_service.write_django_env_file(body)
     if settings.sync_auth_to_k8s and settings.in_cluster:
-        config_service.sync_auth_to_kubernetes(body, core_v1_api)
+        config_service.sync_auth_to_kubernetes(core_v1_api)
         config_service.restart_agent_deployment(apps_v1_api)
         return response
     if settings.restart_on_env_write:
@@ -182,16 +182,10 @@ def config_ui(settings: Annotated[Settings, Depends(get_settings)]) -> str:
   <div class="wrap">
     <div class="card">
       <h1>Django Kube-Agent Env Config</h1>
-      <p>Enter credentials and Kubernetes service URL, then generate/store a Django env file.</p>
+      <p>Enter Kubernetes service URL, then generate/store a Django env file. Client credentials are sourced from Kubernetes secret only.</p>
 
       <label for="agent_url">Kube Agent URL (inside Kubernetes)</label>
       <input id="agent_url" placeholder="http://kube-agent.kube-agent.svc.cluster.local:8080" />
-
-      <label for="client_id">Client ID</label>
-      <input id="client_id" placeholder="my-client" />
-
-      <label for="client_secret">Client Secret</label>
-      <input id="client_secret" type="password" placeholder="super-secret" />
 
       <div class="actions">
         <button id="save_btn">Save .env.django</button>
@@ -206,13 +200,9 @@ def config_ui(settings: Annotated[Settings, Depends(get_settings)]) -> str:
   <script>
     const keys = {
       url: "kube_agent_url",
-      id: "kube_agent_client_id",
-      secret: "kube_agent_client_secret",
     };
 
     const agentUrlInput = document.getElementById("agent_url");
-    const clientIdInput = document.getElementById("client_id");
-    const clientSecretInput = document.getElementById("client_secret");
     const statusEl = document.getElementById("status");
     const previewEl = document.getElementById("env_preview");
 
@@ -229,27 +219,21 @@ def config_ui(settings: Annotated[Settings, Depends(get_settings)]) -> str:
 
     function loadFromStorage() {
       const url = localStorage.getItem(keys.url);
-      const id = localStorage.getItem(keys.id);
-      const secret = localStorage.getItem(keys.secret);
       if (url) agentUrlInput.value = url;
-      if (id) clientIdInput.value = id;
-      if (secret) clientSecretInput.value = secret;
       refreshPreview();
     }
 
     function refreshPreview() {
       const block = [
         `KUBE_AGENT_URL=${agentUrlInput.value || ""}`,
-        `KUBE_AGENT_CLIENT_ID=${clientIdInput.value || ""}`,
-        `KUBE_AGENT_CLIENT_SECRET=${clientSecretInput.value || ""}`,
+        `KUBE_AGENT_CLIENT_ID=<from-kubernetes-secret>`,
+        `KUBE_AGENT_CLIENT_SECRET=<from-kubernetes-secret>`,
       ].join("\\n");
       previewEl.textContent = block;
     }
 
     function persistToBrowser() {
       localStorage.setItem(keys.url, agentUrlInput.value.trim());
-      localStorage.setItem(keys.id, clientIdInput.value.trim());
-      localStorage.setItem(keys.secret, clientSecretInput.value);
     }
 
     async function saveEnvFile() {
@@ -260,8 +244,6 @@ def config_ui(settings: Annotated[Settings, Depends(get_settings)]) -> str:
 
       const payload = {
         agent_url: agentUrlInput.value.trim(),
-        client_id: clientIdInput.value.trim(),
-        client_secret: clientSecretInput.value,
       };
 
       try {
@@ -298,7 +280,7 @@ def config_ui(settings: Annotated[Settings, Depends(get_settings)]) -> str:
 
     document.getElementById("save_btn").addEventListener("click", saveEnvFile);
     document.getElementById("copy_btn").addEventListener("click", copyEnvBlock);
-    [agentUrlInput, clientIdInput, clientSecretInput].forEach((el) => {
+    [agentUrlInput].forEach((el) => {
       el.addEventListener("input", refreshPreview);
     });
 

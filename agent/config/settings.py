@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     client_secret: str | None = Field(default=None, description="Valid API client secret")
     auth_provider_class: str | None = None
     enable_docs: bool = False
-    enable_config_ui: bool = True
+    enable_config_ui: bool = False
     django_env_output_path: str = ".env.django"
     kube_service_name: str = "kube-agent"
     kube_service_namespace: str = "kube-agent"

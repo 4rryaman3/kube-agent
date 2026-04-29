@@ -26,8 +26,8 @@ class DjangoConfigService:
 
         lines = [
             f"KUBE_AGENT_URL={request.agent_url}",
-            f"KUBE_AGENT_CLIENT_ID={request.client_id}",
-            f"KUBE_AGENT_CLIENT_SECRET={request.client_secret}",
+            f"KUBE_AGENT_CLIENT_ID={self._settings.client_id}",
+            f"KUBE_AGENT_CLIENT_SECRET={self._settings.client_secret}",
             "",
         ]
         output_path.write_text("\n".join(lines), encoding="utf-8")
@@ -42,12 +42,12 @@ class DjangoConfigService:
             ],
         )
 
-    def sync_auth_to_kubernetes(self, request: DjangoEnvConfigRequest, core_v1_api: CoreV1Api) -> None:
+    def sync_auth_to_kubernetes(self, core_v1_api: CoreV1Api) -> None:
         namespace = self._settings.kube_service_namespace
         secret_name = self._settings.auth_secret_name
         secret_payload = {
-            "AGENT_CLIENT_ID": request.client_id,
-            "AGENT_CLIENT_SECRET": request.client_secret,
+            "AGENT_CLIENT_ID": self._settings.client_id,
+            "AGENT_CLIENT_SECRET": self._settings.client_secret,
         }
 
         try:

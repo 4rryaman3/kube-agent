@@ -4,11 +4,9 @@ from pydantic import BaseModel, ConfigDict, field_validator
 class DjangoEnvConfigRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    client_id: str
-    client_secret: str
     agent_url: str
 
-    @field_validator("client_id", "client_secret", "agent_url")
+    @field_validator("agent_url")
     @classmethod
     def validate_non_empty(cls, value: str) -> str:
         cleaned = value.strip()
