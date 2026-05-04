@@ -1,10 +1,12 @@
 from functools import lru_cache
 
 from fastapi import Depends
-from kubernetes.client import AppsV1Api, CoreV1Api
+from kubernetes.client import AppsV1Api, CoreV1Api, RbacAuthorizationV1Api
 
 from agent.config.settings import Settings, get_settings
 from agent.kubernetes.client import create_apps_v1_api, create_core_v1_api
+from agent.kubernetes.client import create_rbac_v1_api
+from agent.services.guardian_service import GuardianService
 from agent.services.django_config_service import DjangoConfigService
 from agent.services.reveal_service import RevealService
 from agent.services.secret_service import SecretService
@@ -43,3 +45,15 @@ def get_kubernetes_apps_client(_: CoreV1Api = Depends(get_kubernetes_client)) ->
 
 def get_django_config_service(settings: Settings = Depends(get_settings)) -> DjangoConfigService:
     return DjangoConfigService(settings)
+
+
+def get_kubernetes_rbac_client(_: CoreV1Api = Depends(get_kubernetes_client)) -> RbacAuthorizationV1Api:
+    # Ensure cluster config is loaded through core client dependency first.
+    return create_rbac_v1_api()
+
+
+def get_guardian_service(
+    core_v1_api: CoreV1Api = Depends(get_kubernetes_client),
+    rbac_api: RbacAuthorizationV1Api = Depends(get_kubernetes_rbac_client),
+) -> GuardianService:
+    return GuardianService(core_v1_api, rbac_api)

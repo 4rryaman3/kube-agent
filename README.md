@@ -11,6 +11,14 @@ The agent is designed for in-cluster Kubernetes execution and uses the Kubernete
 - Pluggable auth provider support (defaults to env-based provider)
 - Metadata-only secret discovery:
   - namespace, name, type, labels, annotations, key names, creation timestamp
+- Kubernetes NHI Guardian (plan + execute during secret import):
+  - who created/changed a secret (best-effort from managed fields)
+  - which pods consume it
+  - which service accounts can access it (RBAC + workload inference)
+  - whether it is old
+  - whether it is unused
+  - whether it is mounted in risky ways
+  - whether a change requires pod restart
 - Conditional reveal flow:
   - validates required fields before any Kubernetes secret data fetch
 - Structured JSON logging
@@ -43,9 +51,12 @@ Copy `.env.example` to `.env` and set values:
 - `GET /health`
 - `GET /agent/info`
 - `GET /secrets` (metadata only)
+- `POST /secrets/sync` (manual sync for table actions; metadata-only by default)
 - `GET /secrets/{namespace}/{name}` (metadata only)
 - `POST /validate-request` (auth + body validation only)
 - `POST /reveal` (auth + body validation + decoded secret data)
+- `GET /secrets/guardian/import/plan` (plan checks before import execution)
+- `POST /secrets/guardian/import/execute` (run Guardian checks while importing secrets)
 - `GET /config/ui` (frontend for Django env config)
 - `GET /config/default-url` (returns default in-cluster service URL)
 - `POST /config/env` (writes Django env file)
@@ -113,6 +124,18 @@ Metadata discovery with base64 auth:
 ```bash
 curl -sS http://localhost:8080/secrets \
   -H "X-Client-Auth: bXktY2xpZW50OnN1cGVyLXNlY3JldA=="
+```
+
+Manual sync (safe default: metadata only):
+```bash
+curl -sS -X POST http://localhost:8080/secrets/sync \
+  -H "Content-Type: application/json" \
+  -H "X-Client-Id: my-client" \
+  -H "X-Client-Secret: super-secret" \
+  -d '{
+    "namespaces": ["default"],
+    "include_secret_data": false
+  }'
 ```
 
 Validate request (no reveal):

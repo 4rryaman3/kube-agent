@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class SecretMetadata(BaseModel):
@@ -22,3 +22,18 @@ class SecretRevealResponse(BaseModel):
     secret_name: str
     data: dict[str, str]
 
+
+class SecretSyncRequest(BaseModel):
+    namespaces: list[str] | None = None
+    include_secret_data: bool = False
+
+
+class SecretSyncItem(BaseModel):
+    metadata: SecretMetadata
+    data: dict[str, str] = Field(default_factory=dict)
+
+
+class SecretSyncResponse(BaseModel):
+    synced_at: datetime
+    total: int
+    items: list[SecretSyncItem]

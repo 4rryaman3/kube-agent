@@ -3,13 +3,14 @@ import os
 import time
 from typing import Annotated
 
-from fastapi import APIRouter, BackgroundTasks, Depends
+from fastapi import APIRouter, BackgroundTasks, Depends, Query
 from fastapi.responses import HTMLResponse
 
 from agent.api.dependencies import (
     get_kubernetes_apps_client,
     get_kubernetes_client,
     get_django_config_service,
+    get_guardian_service,
     get_reveal_service,
     get_secret_service,
 )
@@ -23,8 +24,16 @@ from agent.schemas.config_ui import (
     DjangoEnvConfigResponse,
 )
 from agent.schemas.reveal import RevealRequest
-from agent.schemas.secrets import SecretListResponse, SecretMetadata, SecretRevealResponse
+from agent.schemas.guardian import GuardianExecuteResponse, GuardianPlanResponse
+from agent.schemas.secrets import (
+    SecretListResponse,
+    SecretMetadata,
+    SecretRevealResponse,
+    SecretSyncRequest,
+    SecretSyncResponse,
+)
 from agent.services.django_config_service import DjangoConfigService
+from agent.services.guardian_service import GuardianService
 from agent.services.reveal_service import RevealService
 from agent.services.secret_service import SecretService
 from kubernetes.client import AppsV1Api, CoreV1Api
@@ -313,6 +322,17 @@ def list_secrets(
     return SecretListResponse(items=secret_service.list_secret_metadata())
 
 
+@protected_router.post("/secrets/sync", response_model=SecretSyncResponse)
+def sync_secrets(
+    body: SecretSyncRequest,
+    secret_service: Annotated[SecretService, Depends(get_secret_service)],
+) -> SecretSyncResponse:
+    return secret_service.sync_secrets(
+        namespaces=body.namespaces,
+        include_secret_data=body.include_secret_data,
+    )
+
+
 @protected_router.get("/secrets/{namespace}/{name}", response_model=SecretMetadata)
 def get_secret(
     namespace: str,
@@ -337,3 +357,19 @@ def reveal_secret(
     reveal_service: Annotated[RevealService, Depends(get_reveal_service)],
 ) -> SecretRevealResponse:
     return reveal_service.reveal(body)
+
+
+@protected_router.get("/secrets/guardian/import/plan", response_model=GuardianPlanResponse)
+def guardian_import_plan(
+    guardian_service: Annotated[GuardianService, Depends(get_guardian_service)],
+    old_secret_days: int = Query(90, ge=1, le=3650),
+) -> GuardianPlanResponse:
+    return guardian_service.plan(old_secret_days=old_secret_days)
+
+
+@protected_router.post("/secrets/guardian/import/execute", response_model=GuardianExecuteResponse)
+def guardian_import_execute(
+    guardian_service: Annotated[GuardianService, Depends(get_guardian_service)],
+    old_secret_days: int = Query(90, ge=1, le=3650),
+) -> GuardianExecuteResponse:
+    return guardian_service.execute(old_secret_days=old_secret_days)
