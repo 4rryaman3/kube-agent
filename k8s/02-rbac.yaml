@@ -10,11 +10,14 @@ metadata:
   name: kube-agent-secret-reader
 rules:
   - apiGroups: [""]
-    resources: ["secrets", "pods"]
+    resources: ["secrets", "pods", "serviceaccounts"]
     verbs: ["get", "list", "create", "update", "patch"]
   - apiGroups: ["apps"]
-    resources: ["deployments"]
-    verbs: ["get", "patch"]
+    resources: ["deployments", "statefulsets", "daemonsets", "replicasets"]
+    verbs: ["get", "list", "patch"]
+  - apiGroups: ["batch"]
+    resources: ["jobs", "cronjobs"]
+    verbs: ["get", "list"]
   - apiGroups: ["rbac.authorization.k8s.io"]
     resources: ["roles", "rolebindings", "clusterroles", "clusterrolebindings"]
     verbs: ["get", "list"]
