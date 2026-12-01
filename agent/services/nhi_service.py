@@ -13,7 +13,9 @@ from cryptography.hazmat.backends import default_backend
 from kubernetes.client import AppsV1Api, BatchV1Api, CoreV1Api, RbacAuthorizationV1Api, VersionApi
 
 from agent.config.settings import Settings
-from agent.schemas.nhi import DiscoveryPayload, IdentityRecord, ImportResponse, LastRunState, RbacRule, RiskInfo, SecretMetadataRecord, ServiceAccountRbac, Summary, WorkloadRef, utc_now_iso
+from agent.schemas.nhi import DiscoveryPayload, IdentityRecord, ImportResponse, LastRunState, RiskInfo, SecretMetadataRecord, ServiceAccountRbac, Summary, WorkloadRef, utc_now_iso
+from agent.services.permission_extractor_service import PermissionExtractorService
+from agent.services.policy_service import PolicyService
 
 logger = logging.getLogger(__name__)
 
@@ -69,13 +71,14 @@ class NhiService:
         self.batch = batch
         self.rbac = rbac
         self.version_api = version_api
+        self.policy_service = PolicyService(settings)
         self.last_run = LastRunState()
 
     async def discover(self) -> DiscoveryPayload:
         errors: List[str] = []
         workloads, secret_use, w_errors = self._discover_workloads()
         errors.extend(w_errors)
-        rbac_map, r_errors = self._discover_rbac()
+        rbac_map, r_errors = PermissionExtractorService(self.rbac, self.settings.target_namespaces).extract()
         errors.extend(r_errors)
 
         secrets: List[SecretMetadataRecord] = []
@@ -115,6 +118,7 @@ class NhiService:
                     secrets_used=_uniq(secret_refs),
                 )
                 rec.risk = self._risk(rec)
+                rec.policy = self.policy_service.evaluate(rec)
                 identities.append(rec)
 
         kube_version = "unknown"
@@ -129,6 +133,13 @@ class NhiService:
             secret_metadata_count=len(secrets),
             high_risk_count=sum(1 for i in identities if i.risk and i.risk.risk_level == "HIGH"),
             critical_risk_count=sum(1 for i in identities if i.risk and i.risk.risk_level == "CRITICAL"),
+            policy_failed_count=sum(1 for i in identities if i.policy.status == "fail"),
+            policy_critical_violations=sum(
+                1
+                for i in identities
+                for violation in i.policy.violations
+                if violation.severity == "CRITICAL"
+            ),
         )
         return DiscoveryPayload(
             cluster={
@@ -259,76 +270,6 @@ class NhiService:
         for entry in secret_use.values():
             entry["used_by_workloads"] = _uniq(entry["used_by_workloads"])
         return workloads, secret_use, errors
-
-    def _discover_rbac(self):
-        errors: List[str] = []
-        out = defaultdict(ServiceAccountRbac)
-        role_rules = {}
-        cluster_role_rules = {}
-        try:
-            for role in self.rbac.list_role_for_all_namespaces().items:
-                role_rules[(role.metadata.namespace, role.metadata.name)] = [RbacRule(apiGroups=r.api_groups or [], resources=r.resources or [], verbs=r.verbs or [], resourceNames=r.resource_names or [], nonResourceURLs=r.non_resource_u_r_ls or []) for r in (role.rules or [])]
-        except Exception as exc:
-            errors.append(f"role discovery failed: {exc}")
-        try:
-            for cr in self.rbac.list_cluster_role().items:
-                cluster_role_rules[cr.metadata.name] = [RbacRule(apiGroups=r.api_groups or [], resources=r.resources or [], verbs=r.verbs or [], resourceNames=r.resource_names or [], nonResourceURLs=r.non_resource_u_r_ls or []) for r in (cr.rules or [])]
-        except Exception as exc:
-            errors.append(f"clusterrole discovery failed: {exc}")
-
-        def apply_flags(flags, rule, source_name=None):
-            res, verbs = set(rule.resources), set(rule.verbs)
-            if source_name == "cluster-admin":
-                flags.has_cluster_admin = True
-            flags.has_wildcard_verbs = flags.has_wildcard_verbs or ("*" in verbs)
-            flags.has_wildcard_resources = flags.has_wildcard_resources or ("*" in res)
-            if "secrets" in res or "*" in res:
-                flags.can_get_secrets = flags.can_get_secrets or ("get" in verbs or "*" in verbs)
-                flags.can_list_secrets = flags.can_list_secrets or ("list" in verbs or "*" in verbs)
-                flags.can_watch_secrets = flags.can_watch_secrets or ("watch" in verbs or "*" in verbs)
-            if "pods" in res or "*" in res:
-                flags.has_create_pods = flags.has_create_pods or ("create" in verbs or "*" in verbs)
-            if res.intersection({"pods/exec", "pods/portforward", "pods/log"}) or "*" in res:
-                flags.has_exec_like_access = True
-
-        try:
-            for rb in self.rbac.list_role_binding_for_all_namespaces().items:
-                ns = rb.metadata.namespace
-                if ns not in self.settings.target_namespaces:
-                    continue
-                rr = rb.role_ref
-                rules = role_rules.get((ns, rr.name), []) if rr.kind == "Role" else cluster_role_rules.get(rr.name, [])
-                for s in (rb.subjects or []):
-                    if s.kind == "ServiceAccount" and s.namespace and s.name and s.namespace in self.settings.target_namespaces:
-                        e = out[(s.namespace, s.name)]
-                        e.role_bindings.append(f"{ns}/{rb.metadata.name}")
-                        if rr.kind == "ClusterRole":
-                            e.flags.cluster_wide_access = True
-                        for r in rules:
-                            e.rules.append(r)
-                            apply_flags(e.flags, r, rr.name if rr.kind == "ClusterRole" else None)
-        except Exception as exc:
-            errors.append(f"rolebinding discovery failed: {exc}")
-
-        try:
-            for crb in self.rbac.list_cluster_role_binding().items:
-                rr = crb.role_ref
-                rules = cluster_role_rules.get(rr.name, []) if rr.kind == "ClusterRole" else []
-                for s in (crb.subjects or []):
-                    if s.kind == "ServiceAccount" and s.namespace and s.name and s.namespace in self.settings.target_namespaces:
-                        e = out[(s.namespace, s.name)]
-                        e.cluster_role_bindings.append(crb.metadata.name)
-                        e.flags.cluster_wide_access = True
-                        for r in rules:
-                            e.rules.append(r)
-                            apply_flags(e.flags, r, rr.name)
-        except Exception as exc:
-            errors.append(f"clusterrolebinding discovery failed: {exc}")
-
-        for e in out.values():
-            e.role_bindings = _uniq(e.role_bindings)
-            e.cluster_role_bindings = _uniq(e.cluster_role_bindings)
-        return out, errors
 
     def _discover_secrets(self, secret_use):
         out: List[SecretMetadataRecord] = []

@@ -43,6 +43,11 @@ class Settings(BaseSettings):
     import_secret_metadata: bool = True
     parse_tls_cert_expiry: bool = True
     scheduler_enabled: bool = True
+    policy_enabled: bool = True
+    policy_max_risk_level: str = "HIGH"
+    policy_disallow_secret_read: bool = True
+    policy_disallow_wildcards: bool = True
+    policy_disallow_cluster_admin: bool = True
 
     @model_validator(mode="after")
     def validate_auth_credentials(self):

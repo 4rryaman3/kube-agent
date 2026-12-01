@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: securden-kube-gateway-state
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: securden-kube-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: securden-kube-gateway}
+  template:
+    metadata:
+      labels: {app: securden-kube-gateway}
+    spec:
+      containers:
+        - name: gateway
+          image: securden/kube-gateway:dev
+          ports:
+            - {name: https, containerPort: 8443}
+          env:
+            - {name: LISTEN_ADDR, value: ":8443"}
+            - {name: STATE_DIR, value: /var/lib/securden-kube-gateway}
+            - name: PAM_BASE_URL
+              valueFrom: {secretKeyRef: {name: securden-kube-gateway, key: pam-base-url}}
+            - name: GATEWAY_PUBLIC_URL
+              valueFrom: {secretKeyRef: {name: securden-kube-gateway, key: gateway-public-url}}
+            - name: APP_SERVER_ID
+              valueFrom: {secretKeyRef: {name: securden-kube-gateway, key: app-server-id}}
+            - name: REGISTRATION_KEY
+              valueFrom: {secretKeyRef: {name: securden-kube-gateway, key: registration-key}}
+          volumeMounts:
+            - {name: state, mountPath: /var/lib/securden-kube-gateway}
+          securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, runAsNonRoot: true}
+          readinessProbe: {httpGet: {path: /healthz, port: https, scheme: HTTPS}, initialDelaySeconds: 3}
+      volumes:
+        - name: state
+          persistentVolumeClaim: {claimName: securden-kube-gateway-state}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: securden-kube-gateway
+spec:
+  selector: {app: securden-kube-gateway}
+  ports:
+    - {name: https, port: 443, targetPort: https}

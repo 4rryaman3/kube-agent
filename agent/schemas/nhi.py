@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 
 RiskLevel = Literal["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+PolicyStatus = Literal["pass", "fail"]
 
 
 def utc_now_iso() -> str:
@@ -67,6 +68,18 @@ class RiskInfo(BaseModel):
     recommendations: List[str] = Field(default_factory=list)
 
 
+class PolicyViolation(BaseModel):
+    policy_id: str
+    severity: Literal["LOW", "MEDIUM", "HIGH", "CRITICAL"]
+    message: str
+    recommendation: str | None = None
+
+
+class PolicyEvaluation(BaseModel):
+    status: PolicyStatus = "pass"
+    violations: List[PolicyViolation] = Field(default_factory=list)
+
+
 class IdentityRecord(BaseModel):
     identity_type: str = "service_account"
     identity_category: str
@@ -83,6 +96,7 @@ class IdentityRecord(BaseModel):
     rbac: ServiceAccountRbac = Field(default_factory=ServiceAccountRbac)
     secrets_used: List[str] = Field(default_factory=list)
     risk: Optional[RiskInfo] = None
+    policy: PolicyEvaluation = Field(default_factory=PolicyEvaluation)
 
 
 class SecretMetadataRecord(BaseModel):
@@ -107,6 +121,8 @@ class Summary(BaseModel):
     secret_metadata_count: int = 0
     high_risk_count: int = 0
     critical_risk_count: int = 0
+    policy_failed_count: int = 0
+    policy_critical_violations: int = 0
 
 
 class DiscoveryPayload(BaseModel):
