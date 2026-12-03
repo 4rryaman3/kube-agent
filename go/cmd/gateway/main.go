@@ -23,6 +23,7 @@ func main() {
 	ca, e := pki.LoadOrCreate(filepath.Join(state, "pki"))
 	fatal(e)
 	var serverCert tls.Certificate
+	var enrollmentCAPEM string
 	if certFile, keyFile := os.Getenv("SERVER_CERT_FILE"), os.Getenv("SERVER_KEY_FILE"); certFile != "" || keyFile != "" {
 		if certFile == "" || keyFile == "" {
 			log.Fatal("SERVER_CERT_FILE and SERVER_KEY_FILE must be set together")
@@ -30,6 +31,12 @@ func main() {
 		serverCert, e = tls.LoadX509KeyPair(certFile, keyFile)
 	} else {
 		serverCert, e = ca.LoadOrCreateServerCertificate(filepath.Join(state, "pki"), os.Getenv("GATEWAY_PUBLIC_URL"))
+		if e == nil {
+			leaf, parseErr := x509.ParseCertificate(serverCert.Certificate[0])
+			if parseErr == nil && leaf.CheckSignatureFrom(ca.Cert) == nil {
+				enrollmentCAPEM = string(ca.CertPEM)
+			}
+		}
 	}
 	fatal(e)
 	tokens, e := enrollment.Open(filepath.Join(state, "enrollment_tokens.json"))
@@ -56,6 +63,7 @@ func main() {
 	app := gateway.New(ca, tokens, credentials.AuthToken, credentials.WebhookURL, registration.WebhookSecret(credentials.AuthToken))
 	app.AppServerID = credentials.AppServerID
 	app.Version = version
+	app.EnrollmentCAPEM = enrollmentCAPEM
 	app.HTTP = pamClient
 	go registration.Heartbeat(context.Background(), pamClient, pamBaseURL, version, credentials, 30*time.Second)
 	pool := x509.NewCertPool()

@@ -33,6 +33,9 @@ func TestSnapshotContainsOnlyServiceAccountMetadata(t *testing.T) {
 				"metadata": map[string]any{"uid": "sa-uid", "name": "builder", "namespace": "default", "labels": map[string]string{"app": "x"}},
 				"secrets":  []any{map[string]string{"name": "must-not-leak"}},
 			},
+			map[string]any{
+				"metadata": map[string]any{"uid": "broker-uid", "name": "securden-kube-agent", "namespace": "securden-kube-agent"},
+			},
 		}})
 	})
 	mux.HandleFunc("/apis/rbac.authorization.k8s.io/v1/rolebindings", func(w http.ResponseWriter, _ *http.Request) {
@@ -53,7 +56,7 @@ func TestSnapshotContainsOnlyServiceAccountMetadata(t *testing.T) {
 	if strings.Contains(text, "must-not-leak") || strings.Contains(text, "cluster-token") {
 		t.Fatalf("secret material leaked: %s", text)
 	}
-	if len(snapshot.ServiceAccounts) != 1 || snapshot.ServiceAccounts[0].UID != "sa-uid" {
+	if len(snapshot.ServiceAccounts) != 2 || snapshot.ServiceAccounts[0].UID != "sa-uid" || snapshot.ServiceAccounts[1].UID != "broker-uid" {
 		t.Fatalf("unexpected snapshot: %+v", snapshot)
 	}
 	if len(snapshot.ServiceAccounts[0].Roles) != 1 || snapshot.ServiceAccounts[0].Roles[0] != "default:Role/pod-editor" {

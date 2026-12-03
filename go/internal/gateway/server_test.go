@@ -39,14 +39,17 @@ func TestProtectedAgentMutation(t *testing.T) {
 	}{
 		{"delete agent pod", policy.Request{Verb: "delete", Namespace: "securden-kube-agent", Resource: "pods", Name: "securden-kube-agent-0"}, true},
 		{"patch agent statefulset", policy.Request{Verb: "patch", APIGroup: "apps", Namespace: "securden-kube-agent", Resource: "statefulsets", Name: "securden-kube-agent"}, true},
+		{"delete agent namespace", policy.Request{Verb: "delete", Resource: "namespaces", Name: "securden-kube-agent"}, true},
 		{"delete agent cluster role", policy.Request{Verb: "delete", APIGroup: "rbac.authorization.k8s.io", Resource: "clusterroles", Name: "securden-kube-agent"}, true},
+		{"read agent pod", policy.Request{Verb: "get", Namespace: "securden-kube-agent", Resource: "pods", Name: "securden-kube-agent-0"}, true},
+		{"list agent secrets", policy.Request{Verb: "list", Namespace: "securden-kube-agent", Resource: "secrets"}, true},
 		{"delete workload in another namespace", policy.Request{Verb: "delete", Namespace: "production", Resource: "deployments", Name: "api"}, false},
-		{"read agent pod", policy.Request{Verb: "get", Namespace: "securden-kube-agent", Resource: "pods", Name: "securden-kube-agent-0"}, false},
+		{"list namespaces", policy.Request{Verb: "list", Resource: "namespaces"}, false},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			if got := isProtectedAgentMutation(test.request); got != test.want {
-				t.Fatalf("isProtectedAgentMutation(%+v) = %v, want %v", test.request, got, test.want)
+			if got := isProtectedAgentAccess(test.request); got != test.want {
+				t.Fatalf("isProtectedAgentAccess(%+v) = %v, want %v", test.request, got, test.want)
 			}
 		})
 	}
@@ -59,6 +62,7 @@ func TestStatusRequiresInternalAuthenticationAndReportsRuntime(t *testing.T) {
 		InternalKey:     "registered-token",
 		AppServerID:     42,
 		Version:         "test-version",
+		EnrollmentCAPEM: "public-gateway-ca",
 		StartedAt:       time.Now().UTC(),
 		commandResults:  map[string]v1.Envelope{},
 		activeBySession: map[string]int{},
@@ -83,11 +87,13 @@ func TestStatusRequiresInternalAuthenticationAndReportsRuntime(t *testing.T) {
 		Version         string `json:"version"`
 		AppServerID     int64  `json:"app_server_id"`
 		ConnectedAgents int    `json:"connected_agents"`
+		EnrollmentCAPEM string `json:"enrollment_ca_pem"`
 	}
 	if err := json.Unmarshal(response.Body.Bytes(), &payload); err != nil {
 		t.Fatal(err)
 	}
-	if payload.Status != "ok" || payload.Version != "test-version" || payload.AppServerID != 42 || payload.ConnectedAgents != 0 {
+	if payload.Status != "ok" || payload.Version != "test-version" || payload.AppServerID != 42 ||
+		payload.ConnectedAgents != 0 || payload.EnrollmentCAPEM != "public-gateway-ca" {
 		t.Fatalf("unexpected status payload: %#v", payload)
 	}
 }

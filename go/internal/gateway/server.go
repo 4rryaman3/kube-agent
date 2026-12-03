@@ -32,6 +32,7 @@ type Server struct {
 	WebhookURL, WebhookSecret string
 	AppServerID               int64
 	Version                   string
+	EnrollmentCAPEM           string
 	StartedAt                 time.Time
 	HTTP                      *http.Client
 	commandMu                 sync.Mutex
@@ -104,12 +105,13 @@ func (s *Server) hasPendingApproval(sessionID string) bool {
 func (s *Server) status(w http.ResponseWriter, _ *http.Request) {
 	active, revoked, expired := s.Sessions.Counts()
 	writeJSON(w, http.StatusOK, map[string]any{
-		"status":           "ok",
-		"version":          s.Version,
-		"app_server_id":    s.AppServerID,
-		"started_at":       s.StartedAt,
-		"connected_agents": s.Hub.Count(),
-		"sessions":         map[string]int{"active": active, "revoked": revoked, "expired": expired},
+		"status":            "ok",
+		"version":           s.Version,
+		"app_server_id":     s.AppServerID,
+		"started_at":        s.StartedAt,
+		"connected_agents":  s.Hub.Count(),
+		"enrollment_ca_pem": s.EnrollmentCAPEM,
+		"sessions":          map[string]int{"active": active, "revoked": revoked, "expired": expired},
 	})
 }
 func (s *Server) internal(next http.HandlerFunc) http.HandlerFunc {
@@ -305,12 +307,12 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 	policyRuleID, policyErr := s.Sessions.AuthorizePolicyWithRule(sessionID, classified, fingerprint)
 	audit.PolicyRuleID = policyRuleID
 	log.Printf("kubernetes policy evaluated: session_id=%s request_id=%s rule_id=%d verb=%s api_group=%s resource=%s subresource=%s namespace=%s name=%s watch=%t upgrade=%t result=%v", sessionID, requestID, policyRuleID, classified.Verb, classified.APIGroup, classified.Resource, classified.Subresource, classified.Namespace, classified.Name, classified.Watch, classified.Upgrade, policyErr)
-	if isProtectedAgentMutation(classified) {
+	if isProtectedAgentAccess(classified) {
 		log.Printf("kubernetes proxy rejected: session_id=%s request_id=%s reason=protected_agent_resource", sessionID, requestID)
 		audit.Decision = "DENY"
 		audit.ResponseStatus = http.StatusForbidden
 		go s.emit(context.Background(), v1.Envelope{Type: v1.TypeProxyAudit, AgentID: sess.AgentID, SessionID: sessionID, OrgID: sess.OrgID, ClusterUID: clusterID, CorrelationID: requestID, IdempotencyKey: requestID, Audit: audit, SentAt: time.Now().UTC()})
-		http.Error(w, "Securden Kubernetes agent resources cannot be modified through a broker session", http.StatusForbidden)
+		http.Error(w, "Securden Kubernetes agent resources cannot be accessed or modified through a broker session", http.StatusForbidden)
 		return
 	}
 	if policyErr != nil {
@@ -479,15 +481,15 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func isProtectedAgentMutation(request policy.Request) bool {
-	switch request.Verb {
-	case "create", "update", "patch", "delete", "deletecollection":
-	default:
-		return false
-	}
+func isProtectedAgentAccess(request policy.Request) bool {
 	// The agent namespace is reserved exclusively for the broker's own
 	// StatefulSet, identity PVC, enrollment Secret, and ServiceAccount.
+	// End users must not read, exec into, or modify any resource inside it.
 	if request.Namespace == "securden-kube-agent" {
+		return true
+	}
+	// Block accessing or deleting the agent namespace object itself.
+	if request.Resource == "namespaces" && request.Name == "securden-kube-agent" {
 		return true
 	}
 	// These cluster-scoped RBAC objects are the agent's own identity.

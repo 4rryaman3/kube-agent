@@ -20,8 +20,30 @@ import (
 )
 
 type Client struct {
-	BaseURL, Token string
-	HTTP           *http.Client
+	BaseURL, Token       string
+	BrokerNamespace      string
+	BrokerServiceAccount string
+	HTTP                 *http.Client
+}
+
+func defaultBrokerIdentity() (string, string) {
+	ns := strings.TrimSpace(os.Getenv("SECURDEN_AGENT_NAMESPACE"))
+	if ns == "" {
+		ns = strings.TrimSpace(os.Getenv("POD_NAMESPACE"))
+	}
+	if ns == "" {
+		if raw, err := os.ReadFile("/var/run/secrets/kubernetes.io/serviceaccount/namespace"); err == nil {
+			ns = strings.TrimSpace(string(raw))
+		}
+	}
+	if ns == "" {
+		ns = "securden-kube-agent"
+	}
+	sa := strings.TrimSpace(os.Getenv("SECURDEN_AGENT_SERVICE_ACCOUNT"))
+	if sa == "" {
+		sa = "securden-kube-agent"
+	}
+	return ns, sa
 }
 
 func InCluster() (*Client, error) {
@@ -45,7 +67,14 @@ func InCluster() (*Client, error) {
 	if !pool.AppendCertsFromPEM(ca) {
 		return nil, errors.New("invalid Kubernetes CA")
 	}
-	return &Client{BaseURL: "https://" + base + ":" + port, Token: strings.TrimSpace(string(token)), HTTP: &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: pool, MinVersion: tls.VersionTLS12}}, Timeout: 45 * time.Second}}, nil
+	brokerNS, brokerSA := defaultBrokerIdentity()
+	return &Client{
+		BaseURL:              "https://" + base + ":" + port,
+		Token:                strings.TrimSpace(string(token)),
+		BrokerNamespace:      brokerNS,
+		BrokerServiceAccount: brokerSA,
+		HTTP:                 &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: pool, MinVersion: tls.VersionTLS12}}, Timeout: 45 * time.Second},
+	}, nil
 }
 
 func (c *Client) Snapshot(ctx context.Context) (v1.DiscoverySnapshot, error) {
@@ -62,6 +91,17 @@ func (c *Client) Snapshot(ctx context.Context) (v1.DiscoverySnapshot, error) {
 	}
 	if err := c.get(ctx, "/api/v1/namespaces", &ns); err != nil {
 		return v1.DiscoverySnapshot{}, err
+	}
+	uid := clusterUID(c.BaseURL, ns.Items)
+	out := v1.DiscoverySnapshot{
+		ClusterUID:    uid,
+		ClusterType:   detectType(ns.Items),
+		ServerVersion: version.GitVersion,
+		APIServer:     c.BaseURL,
+		DiscoveredAt:  time.Now().UTC(),
+	}
+	for _, n := range ns.Items {
+		out.Namespaces = append(out.Namespaces, v1.Namespace{UID: n.Metadata.UID, Name: n.Metadata.Name, Labels: n.Metadata.Labels})
 	}
 	var sa struct {
 		Items []struct {
@@ -90,15 +130,11 @@ func (c *Client) Snapshot(ctx context.Context) (v1.DiscoverySnapshot, error) {
 	var roleBindings struct {
 		Items []binding `json:"items"`
 	}
-	if err := c.get(ctx, "/apis/rbac.authorization.k8s.io/v1/rolebindings?limit=10000", &roleBindings); err != nil {
-		return v1.DiscoverySnapshot{}, err
-	}
+	_ = c.get(ctx, "/apis/rbac.authorization.k8s.io/v1/rolebindings?limit=10000", &roleBindings)
 	var clusterRoleBindings struct {
 		Items []binding `json:"items"`
 	}
-	if err := c.get(ctx, "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?limit=10000", &clusterRoleBindings); err != nil {
-		return v1.DiscoverySnapshot{}, err
-	}
+	_ = c.get(ctx, "/apis/rbac.authorization.k8s.io/v1/clusterrolebindings?limit=10000", &clusterRoleBindings)
 	rolesByServiceAccount := map[string][]string{}
 	collectBindings := func(bindings []binding, clusterWide bool) {
 		for _, b := range bindings {
@@ -121,13 +157,38 @@ func (c *Client) Snapshot(ctx context.Context) (v1.DiscoverySnapshot, error) {
 	}
 	collectBindings(roleBindings.Items, false)
 	collectBindings(clusterRoleBindings.Items, true)
-	out := v1.DiscoverySnapshot{ClusterUID: clusterUID(c.BaseURL, ns.Items), ClusterType: detectType(ns.Items), ServerVersion: version.GitVersion, APIServer: c.BaseURL, DiscoveredAt: time.Now().UTC()}
-	for _, n := range ns.Items {
-		out.Namespaces = append(out.Namespaces, v1.Namespace{UID: n.Metadata.UID, Name: n.Metadata.Name, Labels: n.Metadata.Labels})
+	brokerNS, brokerSA := c.BrokerNamespace, c.BrokerServiceAccount
+	if brokerNS == "" || brokerSA == "" {
+		defNS, defSA := defaultBrokerIdentity()
+		if brokerNS == "" {
+			brokerNS = defNS
+		}
+		if brokerSA == "" {
+			brokerSA = defSA
+		}
 	}
+	hasBroker := false
 	for _, a := range sa.Items {
-		item := v1.ServiceAccount{UID: a.Metadata.UID, Name: a.Metadata.Name, Namespace: a.Metadata.Namespace, Labels: a.Metadata.Labels, AutomountToken: a.Automount, Roles: rolesByServiceAccount[a.Metadata.Namespace+"/"+a.Metadata.Name]}
+		item := v1.ServiceAccount{
+			UID:            a.Metadata.UID,
+			Name:           a.Metadata.Name,
+			Namespace:      a.Metadata.Namespace,
+			Labels:         a.Metadata.Labels,
+			AutomountToken: a.Automount,
+			Roles:          rolesByServiceAccount[a.Metadata.Namespace+"/"+a.Metadata.Name],
+		}
+		if a.Metadata.Namespace == brokerNS && a.Metadata.Name == brokerSA {
+			hasBroker = true
+		}
 		out.ServiceAccounts = append(out.ServiceAccounts, item)
+	}
+	if !hasBroker {
+		out.ServiceAccounts = append(out.ServiceAccounts, v1.ServiceAccount{
+			UID:       "cluster-broker:" + uid,
+			Name:      brokerSA,
+			Namespace: brokerNS,
+			Roles:     rolesByServiceAccount[brokerNS+"/"+brokerSA],
+		})
 	}
 	out.APIResources, out.APICatalogPartial = c.apiResources(ctx)
 	return out, nil
