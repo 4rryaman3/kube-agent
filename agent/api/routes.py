@@ -7,6 +7,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Query
 from fastapi.responses import HTMLResponse
 
 from agent.api.dependencies import (
+    get_nhi_service,
     get_kubernetes_apps_client,
     get_kubernetes_client,
     get_django_config_service,
@@ -18,6 +19,7 @@ from agent.api.errors import AppError
 from agent.auth.dependencies import require_auth
 from agent.config.settings import Settings, get_settings
 from agent.schemas.common import AgentInfoResponse, HealthResponse, ValidationResponse
+from agent.schemas.nhi import DiscoveryPayload, ImportResponse, LastRunState
 from agent.schemas.config_ui import (
     DefaultAgentUrlResponse,
     DjangoEnvConfigRequest,
@@ -36,6 +38,7 @@ from agent.services.django_config_service import DjangoConfigService
 from agent.services.guardian_service import GuardianService
 from agent.services.reveal_service import RevealService
 from agent.services.secret_service import SecretService
+from agent.services.nhi_service import NhiService
 from kubernetes.client import AppsV1Api, CoreV1Api
 
 logger = logging.getLogger(__name__)
@@ -304,6 +307,54 @@ def config_ui(settings: Annotated[Settings, Depends(get_settings)]) -> str:
 @protected_router.get("/health", response_model=HealthResponse)
 def health() -> HealthResponse:
     return HealthResponse(status="ok")
+
+
+@protected_router.get("/ready")
+def ready(
+    settings: Annotated[Settings, Depends(get_settings)],
+    core_v1_api: Annotated[CoreV1Api, Depends(get_kubernetes_client)],
+) -> dict:
+    missing = []
+    if not settings.pam_server_url:
+        missing.append("PAM_SERVER_URL")
+    if not settings.agent_client_id:
+        missing.append("AGENT_CLIENT_ID")
+    if not settings.agent_client_secret:
+        missing.append("AGENT_CLIENT_SECRET")
+    try:
+        core_v1_api.get_api_resources()
+    except Exception as exc:
+        raise AppError(code="k8s_unreachable", message=f"Kubernetes API not reachable: {exc}", status_code=503)
+    return {"ready": len(missing) == 0, "missing_config": missing}
+
+
+@protected_router.post("/discover/nhi", response_model=DiscoveryPayload)
+async def discover_nhi(
+    nhi_service: Annotated[NhiService, Depends(get_nhi_service)],
+) -> DiscoveryPayload:
+    payload = await nhi_service.discover()
+    nhi_service.last_run = LastRunState(
+        timestamp=payload.cluster.get("timestamp"),
+        action="discover",
+        success=True,
+        summary=payload.summary,
+        errors=payload.errors,
+    )
+    return payload
+
+
+@protected_router.post("/import/nhi", response_model=ImportResponse)
+async def import_nhi(
+    nhi_service: Annotated[NhiService, Depends(get_nhi_service)],
+) -> ImportResponse:
+    return await nhi_service.import_to_pam()
+
+
+@protected_router.get("/last-run", response_model=LastRunState)
+def get_last_run(
+    nhi_service: Annotated[NhiService, Depends(get_nhi_service)],
+) -> LastRunState:
+    return nhi_service.last_run
 
 
 @protected_router.get("/agent/info", response_model=AgentInfoResponse)
