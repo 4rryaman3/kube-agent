@@ -65,7 +65,7 @@ func main() {
 	app.Version = version
 	app.EnrollmentCAPEM = enrollmentCAPEM
 	app.HTTP = pamClient
-	go registration.Heartbeat(context.Background(), pamClient, pamBaseURL, version, credentials, 30*time.Second)
+	go registration.Heartbeat(context.Background(), pamClient, pamBaseURL, version, enrollmentCAPEM, credentials, 30*time.Second)
 	pool := x509.NewCertPool()
 	pool.AppendCertsFromPEM(ca.CertPEM)
 	srv := &http.Server{Addr: env("LISTEN_ADDR", ":8443"), Handler: app.Routes(), ReadHeaderTimeout: 10 * time.Second, IdleTimeout: 2 * time.Minute, TLSConfig: &tls.Config{Certificates: []tls.Certificate{serverCert}, ClientCAs: pool, ClientAuth: tls.VerifyClientCertIfGiven, MinVersion: tls.VersionTLS12}}

@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: gateway
-          image: securden/kube-gateway:dev
+          image: 4rryaman/kube-gateway:0.1.0
           ports:
             - {name: https, containerPort: 8443}
           env:

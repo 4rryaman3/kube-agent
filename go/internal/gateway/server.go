@@ -376,6 +376,12 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 				http.Error(w, "Kubernetes operation was denied by an approver", http.StatusForbidden)
 				return
 			}
+			var webhookForbidden *webhookForbiddenError
+			if errors.As(approvalErr, &webhookForbidden) {
+				log.Printf("kubernetes proxy approval rejected by PAM: session_id=%s request_id=%s policy_rule_id=%d reason=%s", sessionID, requestID, policyRuleID, webhookForbidden.Message)
+				http.Error(w, webhookForbidden.Message, http.StatusForbidden)
+				return
+			}
 			if errors.Is(approvalErr, context.DeadlineExceeded) || errors.Is(approvalErr, context.Canceled) {
 				log.Printf("kubernetes proxy approval timed out: session_id=%s request_id=%s policy_rule_id=%d", sessionID, requestID, policyRuleID)
 				http.Error(w, "Kubernetes operation approval timed out", http.StatusGatewayTimeout)
@@ -616,12 +622,32 @@ func (s *Server) emitSync(ctx context.Context, event v1.Envelope) error {
 	responseBody, _ := io.ReadAll(io.LimitReader(resp.Body, 4096))
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		responseMessage := strings.TrimSpace(string(responseBody))
+		if resp.StatusCode == http.StatusForbidden {
+			var errPayload struct {
+				Error string `json:"error"`
+			}
+			msg := "Kubernetes operation approval cannot be fulfilled"
+			if json.Unmarshal(responseBody, &errPayload) == nil && strings.TrimSpace(errPayload.Error) != "" {
+				msg = strings.TrimSpace(errPayload.Error)
+			} else if responseMessage != "" {
+				msg = responseMessage
+			}
+			return &webhookForbiddenError{Message: msg}
+		}
 		if responseMessage != "" {
 			return fmt.Errorf("PAM webhook returned HTTP %d: %s", resp.StatusCode, responseMessage)
 		}
 		return fmt.Errorf("PAM webhook returned HTTP %d", resp.StatusCode)
 	}
 	return nil
+}
+
+type webhookForbiddenError struct {
+	Message string
+}
+
+func (e *webhookForbiddenError) Error() string {
+	return e.Message
 }
 func decode(w http.ResponseWriter, r *http.Request, out any) bool {
 	defer r.Body.Close()

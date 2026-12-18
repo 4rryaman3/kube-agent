@@ -57,7 +57,14 @@ try {
     if ($LASTEXITCODE -ne 0 -or @('go.mod', 'deploy/Dockerfile', 'cmd/agent/main.go', 'cmd/gateway/main.go').Where({ $_ -notin $contents }).Count) {
         throw 'The source archive is incomplete.'
     }
-    $checksum = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+    $hashAlgorithm = [Security.Cryptography.SHA256]::Create()
+    $archiveStream = [IO.File]::OpenRead($archive)
+    try {
+        $checksum = [BitConverter]::ToString($hashAlgorithm.ComputeHash($archiveStream)).Replace('-', '').ToLowerInvariant()
+    } finally {
+        $archiveStream.Dispose()
+        $hashAlgorithm.Dispose()
+    }
 
     if ($archiveOnly) {
         Write-Host "Source archive verified ($($contents.Count) entries)."
@@ -132,7 +139,6 @@ for file in "$work/payload"/deploy/*; do
     mv -T -- "$file" "$work/source/deploy/$name"
 done
 
-diff -qr -- "$work/source/go.mod" "$archive" >/dev/null 2>&1 && exit 1
 if [[ -d $target ]]; then
     backup="$target.backup.$(date -u +%Y%m%dT%H%M%SZ).${work##*.}"
     mv -T -- "$target" "$backup"

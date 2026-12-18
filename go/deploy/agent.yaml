@@ -46,7 +46,7 @@ spec:
       serviceAccountName: securden-kube-agent
       containers:
         - name: agent
-          image: securden/kube-agent:dev
+          image: 4rryaman/kube-agent:0.1.0
           imagePullPolicy: IfNotPresent
           env:
             - name: AGENT_ID

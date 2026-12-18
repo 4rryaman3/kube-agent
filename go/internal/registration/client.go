@@ -81,7 +81,9 @@ func LoadOrRegister(client *http.Client, stateDir, pamBaseURL, gatewayURL string
 	return credentials, nil
 }
 
-func Heartbeat(ctx context.Context, client *http.Client, pamBaseURL, version string, credentials Credentials, interval time.Duration) {
+// Heartbeat reports the gateway as alive. caPEM is the public CA that signed its serving
+// certificate, which PAM needs to call the gateway; it is empty for operator-supplied certificates.
+func Heartbeat(ctx context.Context, client *http.Client, pamBaseURL, version, caPEM string, credentials Credentials, interval time.Duration) {
 	pamURL, err := origin(pamBaseURL)
 	if err != nil {
 		return
@@ -89,7 +91,7 @@ func Heartbeat(ctx context.Context, client *http.Client, pamBaseURL, version str
 	ticker := time.NewTicker(interval)
 	defer ticker.Stop()
 	for {
-		sendHeartbeat(ctx, client, pamURL, version, credentials)
+		sendHeartbeat(ctx, client, pamURL, version, caPEM, credentials)
 		select {
 		case <-ctx.Done():
 			return
@@ -104,8 +106,9 @@ func WebhookSecret(authToken string) string {
 	return hex.EncodeToString(mac.Sum(nil))
 }
 
-func sendHeartbeat(ctx context.Context, client *http.Client, pamBaseURL, version string, credentials Credentials) {
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, pamBaseURL+"/kubernetes/internal/gateway/heartbeat", bytes.NewReader([]byte("{}")))
+func sendHeartbeat(ctx context.Context, client *http.Client, pamBaseURL, version, caPEM string, credentials Credentials) {
+	body, _ := json.Marshal(map[string]string{"gateway_ca_pem": caPEM})
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, pamBaseURL+"/kubernetes/internal/gateway/heartbeat", bytes.NewReader(body))
 	if err != nil {
 		return
 	}

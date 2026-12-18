@@ -1,6 +1,7 @@
 package registration
 
 import (
+	"context"
 	"crypto/tls"
 	"crypto/x509"
 	"encoding/json"
@@ -57,6 +58,25 @@ func TestWebhookSecretIsDeterministicAndScoped(t *testing.T) {
 	first := WebhookSecret("token")
 	if first == "token" || first != WebhookSecret("token") || first == WebhookSecret("different") {
 		t.Fatalf("unexpected derived webhook secret")
+	}
+}
+
+func TestHeartbeatSendsTheGatewayCA(t *testing.T) {
+	var body map[string]string
+	server := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("X-Securden-Internal-Key") != "token" {
+			t.Errorf("heartbeat was not authenticated")
+		}
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Error(err)
+		}
+	}))
+	defer server.Close()
+
+	sendHeartbeat(context.Background(), server.Client(), server.URL, "1.2.3", "ca-pem", Credentials{AppServerID: 1, AuthToken: "token"})
+
+	if body["gateway_ca_pem"] != "ca-pem" {
+		t.Fatalf("unexpected heartbeat body: %#v", body)
 	}
 }
 
