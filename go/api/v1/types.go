@@ -21,6 +21,7 @@ const (
 
 type Envelope struct {
 	Version        string              `json:"version"`
+	AgentVersion   string              `json:"agent_version,omitempty"`
 	Type           string              `json:"type"`
 	AgentID        string              `json:"agent_id,omitempty"`
 	RequestID      string              `json:"request_id,omitempty"`

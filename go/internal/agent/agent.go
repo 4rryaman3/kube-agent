@@ -26,13 +26,22 @@ import (
 	"time"
 )
 
+const DefaultVersion = "0.1.0"
+
 type Agent struct {
-	ID, GatewayURL, StateDir string
-	BootstrapCA              string
-	Kube                     *discovery.Client
-	t                        tunnel.Transport
-	mu                       sync.Mutex
-	streams                  map[string]*stream
+	ID, Version, GatewayURL, StateDir string
+	BootstrapCA                       string
+	Kube                              *discovery.Client
+	t                                 tunnel.Transport
+	mu                                sync.Mutex
+	streams                           map[string]*stream
+}
+
+func (a *Agent) agentVersion() string {
+	if v := strings.TrimSpace(a.Version); v != "" {
+		return v
+	}
+	return DefaultVersion
 }
 type stream struct {
 	mu     sync.Mutex
@@ -61,7 +70,7 @@ func (a *Agent) Run(ctx context.Context, token string) error {
 	}
 	a.t = tunnel.NewWebSocketTransport(wc)
 	defer a.t.Close()
-	if e = a.send(v1.Envelope{Type: v1.TypeHello, AgentID: a.ID}); e != nil {
+	if e = a.send(v1.Envelope{Type: v1.TypeHello, AgentID: a.ID, AgentVersion: a.agentVersion()}); e != nil {
 		return e
 	}
 	startupRequestID := fmt.Sprintf("startup-discovery-%s-%d", a.ID, time.Now().UnixNano())
@@ -111,7 +120,7 @@ func (a *Agent) heartbeats(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case <-tick.C:
-			a.send(v1.Envelope{Type: v1.TypeHeartbeat, AgentID: a.ID})
+			a.send(v1.Envelope{Type: v1.TypeHeartbeat, AgentID: a.ID, AgentVersion: a.agentVersion()})
 		}
 	}
 }

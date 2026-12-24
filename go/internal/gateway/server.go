@@ -12,6 +12,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/url"
 	v1 "securden.com/pam/kube-agent/api/v1"
 	"securden.com/pam/kube-agent/internal/enrollment"
 	"securden.com/pam/kube-agent/internal/pki"
@@ -41,10 +42,16 @@ type Server struct {
 	activeBySession           map[string]int
 	approvalMu                sync.RWMutex
 	pendingApprovals          map[string]map[string]struct{}
+	auditOnce                 sync.Once
+	auditQueue                chan v1.Envelope
+	auditRetryBase            time.Duration
 }
 
 func New(ca *pki.Authority, enroll *enrollment.Store, key, webhook, secret string) *Server {
-	s := &Server{CA: ca, Enrollments: enroll, Sessions: session.NewStore(), InternalKey: key, WebhookURL: webhook, WebhookSecret: secret, HTTP: &http.Client{Timeout: 15 * time.Second}, StartedAt: time.Now().UTC(), commandResults: map[string]v1.Envelope{}, activeBySession: map[string]int{}, pendingApprovals: map[string]map[string]struct{}{}}
+	transport := http.DefaultTransport.(*http.Transport).Clone()
+	transport.MaxIdleConns = 64
+	transport.MaxIdleConnsPerHost = 32
+	s := &Server{CA: ca, Enrollments: enroll, Sessions: session.NewStore(), InternalKey: key, WebhookURL: webhook, WebhookSecret: secret, HTTP: &http.Client{Timeout: 15 * time.Second, Transport: transport}, StartedAt: time.Now().UTC(), commandResults: map[string]v1.Envelope{}, activeBySession: map[string]int{}, pendingApprovals: map[string]map[string]struct{}{}}
 	s.Hub = tunnel.NewHub(s.emit)
 	return s
 }
@@ -307,7 +314,7 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 	policyRuleID, policyErr := s.Sessions.AuthorizePolicyWithRule(sessionID, classified, fingerprint)
 	audit.PolicyRuleID = policyRuleID
 	log.Printf("kubernetes policy evaluated: session_id=%s request_id=%s rule_id=%d verb=%s api_group=%s resource=%s subresource=%s namespace=%s name=%s watch=%t upgrade=%t result=%v", sessionID, requestID, policyRuleID, classified.Verb, classified.APIGroup, classified.Resource, classified.Subresource, classified.Namespace, classified.Name, classified.Watch, classified.Upgrade, policyErr)
-	if isProtectedAgentAccess(classified) {
+	if isProtectedAgentRequest(classified, r.URL.RawQuery) {
 		log.Printf("kubernetes proxy rejected: session_id=%s request_id=%s reason=protected_agent_resource", sessionID, requestID)
 		audit.Decision = "DENY"
 		audit.ResponseStatus = http.StatusForbidden
@@ -407,6 +414,14 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 	}
 	defer a.Finish(requestID)
 	headers := cloneSafeHeaders(r.Header)
+	filterProtectedResponse := needsProtectedNamespaceFilter(classified)
+	if filterProtectedResponse {
+		for k := range headers {
+			if strings.EqualFold(k, "Accept-Encoding") {
+				delete(headers, k)
+			}
+		}
+	}
 	if upgrade {
 		headers["Connection"] = []string{"Upgrade"}
 		headers["Upgrade"] = append([]string(nil), r.Header.Values("Upgrade")...)
@@ -462,6 +477,14 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 		s.proxyUpgrade(w, r, a, ch, requestID, sessionID, first.Headers)
 		return
 	}
+	if filterProtectedResponse && first.Status >= 200 && first.Status < 300 && isJSONContentType(first.Headers) {
+		if classified.Watch {
+			s.proxyFilteredWatch(w, r, a, ch, requestID, first, classified.Resource)
+		} else {
+			s.proxyFilteredList(w, r, a, ch, requestID, first, classified.Resource)
+		}
+		return
+	}
 	copyHeaders(w.Header(), first.Headers)
 	w.WriteHeader(first.Status)
 	flusher, _ := w.(http.Flusher)
@@ -487,20 +510,271 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+const protectedAgentNamespace = "securden-kube-agent"
+
 func isProtectedAgentAccess(request policy.Request) bool {
 	// The agent namespace is reserved exclusively for the broker's own
 	// StatefulSet, identity PVC, enrollment Secret, and ServiceAccount.
 	// End users must not read, exec into, or modify any resource inside it.
-	if request.Namespace == "securden-kube-agent" {
+	if request.Namespace == protectedAgentNamespace {
 		return true
 	}
 	// Block accessing or deleting the agent namespace object itself.
-	if request.Resource == "namespaces" && request.Name == "securden-kube-agent" {
+	if request.Resource == "namespaces" && request.Name == protectedAgentNamespace {
 		return true
 	}
 	// These cluster-scoped RBAC objects are the agent's own identity.
 	return (request.Resource == "clusterroles" || request.Resource == "clusterrolebindings") &&
-		request.Name == "securden-kube-agent"
+		request.Name == protectedAgentNamespace
+}
+
+func isProtectedAgentRequest(request policy.Request, rawQuery string) bool {
+	if isProtectedAgentAccess(request) {
+		return true
+	}
+	if rawQuery == "" {
+		return false
+	}
+	values, err := url.ParseQuery(rawQuery)
+	if err != nil {
+		return false
+	}
+	for _, selector := range values["fieldSelector"] {
+		for _, part := range strings.Split(selector, ",") {
+			trimmed := strings.TrimSpace(part)
+			if trimmed == "" || strings.Contains(trimmed, "!=") {
+				continue
+			}
+			key, val, ok := splitFieldSelectorEquality(trimmed)
+			if !ok {
+				continue
+			}
+			if key == "metadata.namespace" && val == protectedAgentNamespace {
+				return true
+			}
+			if key == "metadata.name" && val == protectedAgentNamespace &&
+				(request.Resource == "namespaces" || request.Resource == "clusterroles" || request.Resource == "clusterrolebindings") {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func splitFieldSelectorEquality(part string) (string, string, bool) {
+	if idx := strings.Index(part, "=="); idx > 0 {
+		return strings.TrimSpace(part[:idx]), strings.TrimSpace(part[idx+2:]), true
+	}
+	if idx := strings.Index(part, "="); idx > 0 {
+		return strings.TrimSpace(part[:idx]), strings.TrimSpace(part[idx+1:]), true
+	}
+	return "", "", false
+}
+
+func needsProtectedNamespaceFilter(request policy.Request) bool {
+	return request.Namespace == "" && (request.Verb == "list" || request.Watch)
+}
+
+func isJSONContentType(headers map[string][]string) bool {
+	for k, vals := range headers {
+		if strings.EqualFold(k, "Content-Type") {
+			for _, v := range vals {
+				if strings.Contains(strings.ToLower(v), "json") {
+					return true
+				}
+			}
+		}
+	}
+	return false
+}
+
+func isProtectedKubernetesObject(obj any, resource string) bool {
+	m, ok := obj.(map[string]any)
+	if !ok || m == nil {
+		return false
+	}
+	meta, _ := m["metadata"].(map[string]any)
+	if meta == nil {
+		return false
+	}
+	ns, _ := meta["namespace"].(string)
+	if ns == protectedAgentNamespace {
+		return true
+	}
+	name, _ := meta["name"].(string)
+	if name != protectedAgentNamespace {
+		return false
+	}
+	kind, _ := m["kind"].(string)
+	return kind == "Namespace" || kind == "ClusterRole" || kind == "ClusterRoleBinding" ||
+		resource == "namespaces" || resource == "clusterroles" || resource == "clusterrolebindings"
+}
+
+func filterProtectedListBody(body []byte, resource string) ([]byte, bool) {
+	var doc map[string]any
+	if err := json.Unmarshal(body, &doc); err != nil {
+		return body, false
+	}
+	changed := false
+	if items, ok := doc["items"].([]any); ok {
+		filtered := make([]any, 0, len(items))
+		for _, item := range items {
+			if isProtectedKubernetesObject(item, resource) {
+				changed = true
+				continue
+			}
+			filtered = append(filtered, item)
+		}
+		if changed {
+			doc["items"] = filtered
+		}
+	}
+	if rows, ok := doc["rows"].([]any); ok {
+		nsCol, nameCol := -1, -1
+		if cols, ok := doc["columnDefinitions"].([]any); ok {
+			for i, col := range cols {
+				if cm, ok := col.(map[string]any); ok {
+					colName, _ := cm["name"].(string)
+					if strings.EqualFold(colName, "Namespace") {
+						nsCol = i
+					} else if strings.EqualFold(colName, "Name") {
+						nameCol = i
+					}
+				}
+			}
+		}
+		filtered := make([]any, 0, len(rows))
+		for _, row := range rows {
+			rm, ok := row.(map[string]any)
+			if !ok {
+				filtered = append(filtered, row)
+				continue
+			}
+			if isProtectedKubernetesObject(rm["object"], resource) {
+				changed = true
+				continue
+			}
+			if cells, ok := rm["cells"].([]any); ok {
+				if nsCol >= 0 && nsCol < len(cells) {
+					if s, ok := cells[nsCol].(string); ok && s == protectedAgentNamespace {
+						changed = true
+						continue
+					}
+				}
+				if nameCol >= 0 && nameCol < len(cells) &&
+					(resource == "namespaces" || resource == "clusterroles" || resource == "clusterrolebindings") {
+					if s, ok := cells[nameCol].(string); ok && s == protectedAgentNamespace {
+						changed = true
+						continue
+					}
+				}
+			}
+			filtered = append(filtered, row)
+		}
+		if changed {
+			doc["rows"] = filtered
+		}
+	}
+	if !changed {
+		return body, false
+	}
+	out, err := json.Marshal(doc)
+	if err != nil {
+		return body, false
+	}
+	return out, true
+}
+
+func isProtectedWatchEventLine(line []byte, resource string) bool {
+	trimmed := bytes.TrimSpace(line)
+	if len(trimmed) == 0 {
+		return false
+	}
+	var ev map[string]any
+	if err := json.Unmarshal(trimmed, &ev); err != nil {
+		return false
+	}
+	return isProtectedKubernetesObject(ev["object"], resource)
+}
+
+func (s *Server) proxyFilteredList(w http.ResponseWriter, r *http.Request, a *tunnel.AgentConn, ch <-chan v1.Envelope, requestID string, first v1.Envelope, resource string) {
+	const maxListBuffer = 32 << 20
+	var buf bytes.Buffer
+	for {
+		m, e := tunnel.Wait(r.Context(), ch)
+		if e != nil {
+			_ = a.Send(v1.Envelope{Type: v1.TypeProxyCancel, RequestID: requestID})
+			return
+		}
+		switch m.Type {
+		case v1.TypeProxyData:
+			if buf.Len()+len(m.Data) > maxListBuffer {
+				_ = a.Send(v1.Envelope{Type: v1.TypeProxyCancel, RequestID: requestID})
+				http.Error(w, "list response exceeds gateway filter limit", http.StatusBadGateway)
+				return
+			}
+			buf.Write(m.Data)
+		case v1.TypeProxyEnd:
+			filtered, _ := filterProtectedListBody(buf.Bytes(), resource)
+			copyHeaders(w.Header(), first.Headers)
+			w.Header().Del("Content-Length")
+			w.Header().Del("Content-Encoding")
+			w.WriteHeader(first.Status)
+			_, _ = w.Write(filtered)
+			return
+		case v1.TypeError:
+			http.Error(w, m.Error, http.StatusBadGateway)
+			return
+		}
+	}
+}
+
+func (s *Server) proxyFilteredWatch(w http.ResponseWriter, r *http.Request, a *tunnel.AgentConn, ch <-chan v1.Envelope, requestID string, first v1.Envelope, resource string) {
+	copyHeaders(w.Header(), first.Headers)
+	w.Header().Del("Content-Length")
+	w.Header().Del("Content-Encoding")
+	w.WriteHeader(first.Status)
+	flusher, _ := w.(http.Flusher)
+	var pending []byte
+	for {
+		m, e := tunnel.Wait(r.Context(), ch)
+		if e != nil {
+			_ = a.Send(v1.Envelope{Type: v1.TypeProxyCancel, RequestID: requestID})
+			return
+		}
+		switch m.Type {
+		case v1.TypeProxyData:
+			pending = append(pending, m.Data...)
+			for {
+				idx := bytes.IndexByte(pending, '\n')
+				if idx < 0 {
+					break
+				}
+				line := pending[:idx+1]
+				pending = pending[idx+1:]
+				if isProtectedWatchEventLine(line, resource) {
+					continue
+				}
+				if _, e = w.Write(line); e != nil {
+					_ = a.Send(v1.Envelope{Type: v1.TypeProxyCancel, RequestID: requestID})
+					return
+				}
+				if flusher != nil {
+					flusher.Flush()
+				}
+			}
+		case v1.TypeProxyEnd:
+			if len(pending) > 0 && !isProtectedWatchEventLine(pending, resource) {
+				_, _ = w.Write(pending)
+				if flusher != nil {
+					flusher.Flush()
+				}
+			}
+			return
+		case v1.TypeError:
+			return
+		}
+	}
 }
 
 func (s *Server) acquireSessionRequest(sessionID string) bool {
@@ -586,9 +860,54 @@ func (s *Server) proxyUpgrade(w http.ResponseWriter, r *http.Request, a *tunnel.
 	}
 }
 
-func (s *Server) emit(ctx context.Context, event v1.Envelope) {
-	if err := s.emitSync(ctx, event); err != nil {
-		log.Printf("kubernetes gateway event delivery failed: type=%s correlation_id=%s error=%v", event.Type, event.CorrelationID, err)
+func (s *Server) startAuditWorkers() {
+	s.auditOnce.Do(func() {
+		s.auditQueue = make(chan v1.Envelope, 4096)
+		for i := 0; i < 4; i++ {
+			go func() {
+				for event := range s.auditQueue {
+					s.emitWithRetry(event)
+				}
+			}()
+		}
+	})
+}
+
+func (s *Server) emitWithRetry(event v1.Envelope) {
+	base := s.auditRetryBase
+	if base <= 0 {
+		base = 150 * time.Millisecond
+	}
+	var lastErr error
+	for attempt := 0; attempt < 5; attempt++ {
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		err := s.emitSync(ctx, event)
+		cancel()
+		if err == nil {
+			return
+		}
+		lastErr = err
+		var forbidden *webhookForbiddenError
+		if errors.As(err, &forbidden) {
+			break
+		}
+		if attempt < 4 {
+			time.Sleep(base << attempt)
+		}
+	}
+	log.Printf("kubernetes gateway event delivery failed after retries: type=%s correlation_id=%s error=%v", event.Type, event.CorrelationID, lastErr)
+}
+
+func (s *Server) emit(_ context.Context, event v1.Envelope) {
+	if s.WebhookURL == "" {
+		return
+	}
+	s.startAuditWorkers()
+	select {
+	case s.auditQueue <- event:
+	default:
+		// Queue saturated: deliver asynchronously with retries rather than dropping.
+		go s.emitWithRetry(event)
 	}
 }
 

@@ -55,6 +55,62 @@ func TestProtectedAgentMutation(t *testing.T) {
 	}
 }
 
+func TestProtectedAgentFieldSelectorAndListFiltering(t *testing.T) {
+	req := policy.Request{Verb: "list", Resource: "pods"}
+	if !isProtectedAgentRequest(req, "fieldSelector=metadata.namespace%3Dsecurden-kube-agent") {
+		t.Fatal("expected fieldSelector targeting securden-kube-agent to be blocked")
+	}
+	if !isProtectedAgentRequest(req, "fieldSelector=status.phase%3DRunning,metadata.namespace%3D%3Dsecurden-kube-agent") {
+		t.Fatal("expected compound fieldSelector targeting securden-kube-agent to be blocked")
+	}
+	if isProtectedAgentRequest(req, "fieldSelector=metadata.namespace!%3Dsecurden-kube-agent") {
+		t.Fatal("did not expect != fieldSelector to be blocked")
+	}
+
+	listJSON := []byte(`{"kind":"SecretList","items":[{"metadata":{"name":"app-secret","namespace":"default"}},{"metadata":{"name":"securden-kube-agent-enrollment","namespace":"securden-kube-agent"}}]}`)
+	filtered, changed := filterProtectedListBody(listJSON, "secrets")
+	if !changed || strings.Contains(string(filtered), "securden-kube-agent-enrollment") || !strings.Contains(string(filtered), "app-secret") {
+		t.Fatalf("unexpected filtered SecretList: changed=%v body=%s", changed, string(filtered))
+	}
+
+	tableJSON := []byte(`{"kind":"Table","columnDefinitions":[{"name":"Name"},{"name":"Namespace"}],"rows":[{"cells":["app-pod","default"],"object":{"metadata":{"name":"app-pod","namespace":"default"}}},{"cells":["securden-kube-agent-0","securden-kube-agent"],"object":{"metadata":{"name":"securden-kube-agent-0","namespace":"securden-kube-agent"}}}]}`)
+	filteredTable, changedTable := filterProtectedListBody(tableJSON, "pods")
+	if !changedTable || strings.Contains(string(filteredTable), "securden-kube-agent-0") || !strings.Contains(string(filteredTable), "app-pod") {
+		t.Fatalf("unexpected filtered Table: changed=%v body=%s", changedTable, string(filteredTable))
+	}
+
+	if !isProtectedWatchEventLine([]byte(`{"type":"ADDED","object":{"metadata":{"name":"securden-kube-agent-0","namespace":"securden-kube-agent"}}}`), "pods") {
+		t.Fatal("expected protected watch event to be filtered")
+	}
+	if isProtectedWatchEventLine([]byte(`{"type":"ADDED","object":{"metadata":{"name":"app-0","namespace":"default"}}}`), "pods") {
+		t.Fatal("did not expect normal watch event to be filtered")
+	}
+}
+
+func TestAuditEmitRetriesOnTransientError(t *testing.T) {
+	attempts := 0
+	webhook := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		attempts++
+		if attempts < 3 {
+			http.Error(w, "temporary error", http.StatusBadGateway)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer webhook.Close()
+
+	server := &Server{
+		WebhookURL:     webhook.URL,
+		WebhookSecret:  "secret",
+		HTTP:           webhook.Client(),
+		auditRetryBase: 5 * time.Millisecond,
+	}
+	server.emitWithRetry(v1.Envelope{Type: v1.TypeProxyAudit, CorrelationID: "retry-test"})
+	if attempts != 3 {
+		t.Fatalf("expected 3 attempts, got %d", attempts)
+	}
+}
+
 func TestStatusRequiresInternalAuthenticationAndReportsRuntime(t *testing.T) {
 	server := &Server{
 		Sessions:        session.NewStore(),
