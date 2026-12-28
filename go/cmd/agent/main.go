@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"flag"
+	"fmt"
 	"log"
 	"os"
 	"os/signal"
@@ -13,6 +15,12 @@ import (
 var version = "0.1.0"
 
 func main() {
+	showVersion := flag.Bool("version", false, "Print agent version and exit")
+	flag.Parse()
+	if *showVersion {
+		fmt.Printf("securden-kube-agent %s\n", version)
+		return
+	}
 	kube, e := discovery.InCluster()
 	if e != nil {
 		log.Fatal(e)

@@ -4,6 +4,8 @@ import (
 	"context"
 	"crypto/tls"
 	"crypto/x509"
+	"flag"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
@@ -16,9 +18,15 @@ import (
 	"time"
 )
 
-var version = "dev"
+var version = "0.1.0"
 
 func main() {
+	showVersion := flag.Bool("version", false, "Print gateway version and exit")
+	flag.Parse()
+	if *showVersion {
+		fmt.Printf("securden-kube-gateway %s\n", version)
+		return
+	}
 	state := env("STATE_DIR", "/var/lib/securden-kube-gateway")
 	ca, e := pki.LoadOrCreate(filepath.Join(state, "pki"))
 	fatal(e)
