@@ -31,6 +31,27 @@ func TestCloneSafeHeadersDropsCredentialsAndImpersonation(t *testing.T) {
 	}
 }
 
+func TestProtectedNodeProxyRequest(t *testing.T) {
+	proxy := policy.Request{Verb: "get", Resource: "nodes", Name: "n1", Subresource: "proxy"}
+	base := "/api/v1/nodes/n1/proxy"
+	tests := []struct {
+		name, path, query string
+		request           policy.Request
+		want              bool
+	}{
+		{"agent logs", base + "/containerLogs/securden-kube-agent/securden-kube-agent-0/agent", "", proxy, true},
+		{"agent in query", base + "/logs/", "query=securden%2Dkube-agent", proxy, true},
+		{"encoded path", base + "/run/securden%2Dkube-agent/x/y", "", proxy, true},
+		{"other pod", base + "/containerLogs/default/web/app", "tailLines=5", proxy, false},
+		{"node object", "/api/v1/nodes/securden-kube-agent", "", policy.Request{Verb: "get", Resource: "nodes"}, false},
+	}
+	for _, test := range tests {
+		if got := isProtectedNodeProxyRequest(test.request, test.path, test.query); got != test.want {
+			t.Errorf("%s: got %v, want %v", test.name, got, test.want)
+		}
+	}
+}
+
 func TestProtectedAgentMutation(t *testing.T) {
 	tests := []struct {
 		name    string

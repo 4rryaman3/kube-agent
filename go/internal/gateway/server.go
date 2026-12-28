@@ -314,7 +314,7 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 	policyRuleID, policyErr := s.Sessions.AuthorizePolicyWithRule(sessionID, classified, fingerprint)
 	audit.PolicyRuleID = policyRuleID
 	log.Printf("kubernetes policy evaluated: session_id=%s request_id=%s rule_id=%d verb=%s api_group=%s resource=%s subresource=%s namespace=%s name=%s watch=%t upgrade=%t result=%v", sessionID, requestID, policyRuleID, classified.Verb, classified.APIGroup, classified.Resource, classified.Subresource, classified.Namespace, classified.Name, classified.Watch, classified.Upgrade, policyErr)
-	if isProtectedAgentRequest(classified, r.URL.RawQuery) {
+	if isProtectedAgentRequest(classified, r.URL.RawQuery) || isProtectedNodeProxyRequest(classified, path, r.URL.RawQuery) {
 		log.Printf("kubernetes proxy rejected: session_id=%s request_id=%s reason=protected_agent_resource", sessionID, requestID)
 		audit.Decision = "DENY"
 		audit.ResponseStatus = http.StatusForbidden
@@ -559,6 +559,19 @@ func isProtectedAgentRequest(request policy.Request, rawQuery string) bool {
 		}
 	}
 	return false
+}
+
+// isProtectedNodeProxyRequest blocks node proxy (kubelet) requests that name the
+// agent namespace, for example /containerLogs/{namespace}/... or /run/{namespace}/...
+// The namespace is part of the proxied path there, so the policy request does not
+// carry it. A path that is still percent-encoded could hide the name, so it is refused.
+func isProtectedNodeProxyRequest(request policy.Request, path, rawQuery string) bool {
+	if request.Resource != "nodes" || request.Subresource != "proxy" {
+		return false
+	}
+	query, err := url.QueryUnescape(rawQuery)
+	return err != nil || strings.Contains(path, "%") ||
+		strings.Contains(path, protectedAgentNamespace) || strings.Contains(query, protectedAgentNamespace)
 }
 
 func splitFieldSelectorEquality(part string) (string, string, bool) {
