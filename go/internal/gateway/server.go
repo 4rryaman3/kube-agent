@@ -308,7 +308,7 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "cluster agent offline", http.StatusServiceUnavailable)
 		return
 	}
-	fingerprint := policy.Fingerprint(classified, body)
+	fingerprint := policy.Fingerprint(classified, r.URL.RawQuery, body)
 	requestID := fmt.Sprintf("%s-%d", sessionID, time.Now().UnixNano())
 	audit := &v1.ProxyAudit{SessionID: sessionID, UserID: sess.UserID, OrgID: sess.OrgID, ClusterUID: clusterID, Verb: classified.Verb, APIGroup: classified.APIGroup, Resource: classified.Resource, Subresource: classified.Subresource, Namespace: classified.Namespace, Name: classified.Name, NonResourceURL: classified.NonResourceURL, Fingerprint: fingerprint}
 	policyRuleID, policyErr := s.Sessions.AuthorizePolicyWithRule(sessionID, classified, fingerprint)
@@ -320,6 +320,15 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 		audit.ResponseStatus = http.StatusForbidden
 		go s.emit(context.Background(), v1.Envelope{Type: v1.TypeProxyAudit, AgentID: sess.AgentID, SessionID: sessionID, OrgID: sess.OrgID, ClusterUID: clusterID, CorrelationID: requestID, IdempotencyKey: requestID, Audit: audit, SentAt: time.Now().UTC()})
 		http.Error(w, "Securden Kubernetes agent resources cannot be accessed or modified through a broker session", http.StatusForbidden)
+		return
+	}
+	streamKey := policy.StreamKey(classified, r.URL.RawQuery)
+	if classified.Upgrade && s.Sessions.ConsumeDeniedStream(sessionID, streamKey, classified.Verb) {
+		log.Printf("kubernetes proxy rejected: session_id=%s request_id=%s reason=retry_of_denied_operation", sessionID, requestID)
+		audit.Decision = "DENY"
+		audit.ResponseStatus = http.StatusForbidden
+		go s.emit(context.Background(), v1.Envelope{Type: v1.TypeProxyAudit, AgentID: sess.AgentID, SessionID: sessionID, OrgID: sess.OrgID, ClusterUID: clusterID, CorrelationID: requestID, IdempotencyKey: requestID, Audit: audit, SentAt: time.Now().UTC()})
+		http.Error(w, "Kubernetes operation was denied by an approver", http.StatusForbidden)
 		return
 	}
 	if policyErr != nil {
@@ -334,7 +343,13 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 
 		audit.Decision = "REQUIRE_APPROVAL"
 		audit.ResponseStatus = 0
-		approvalEvent := v1.Envelope{Type: v1.TypeProxyAudit, AgentID: sess.AgentID, SessionID: sessionID, OrgID: sess.OrgID, ClusterUID: clusterID, CorrelationID: requestID, IdempotencyKey: requestID + "-approval", Audit: audit, SentAt: time.Now().UTC()}
+		details := policy.Describe(classified, r.URL.RawQuery, body)
+		approvalAudit := *audit
+		approvalAudit.Command = details.Command
+		approvalAudit.CommandOmittedBytes = details.CommandOmittedBytes
+		approvalAudit.Container = details.Container
+		approvalAudit.ObjectName = details.ObjectName
+		approvalEvent := v1.Envelope{Type: v1.TypeProxyAudit, AgentID: sess.AgentID, SessionID: sessionID, OrgID: sess.OrgID, ClusterUID: clusterID, CorrelationID: requestID, IdempotencyKey: requestID + "-approval", Audit: &approvalAudit, SentAt: time.Now().UTC()}
 		approvalDeadline := time.Now().Add(5 * time.Minute)
 		if sess.ExpiresAt.Before(approvalDeadline) {
 			approvalDeadline = sess.ExpiresAt
@@ -376,6 +391,9 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 				return
 			}
 			if errors.Is(approvalErr, session.ErrApprovalDenied) {
+				if classified.Upgrade {
+					s.Sessions.DenyStream(sessionID, streamKey, classified.Verb)
+				}
 				log.Printf("kubernetes proxy approval denied: session_id=%s request_id=%s policy_rule_id=%d", sessionID, requestID, policyRuleID)
 				audit.Decision = "DENY"
 				audit.ResponseStatus = http.StatusForbidden

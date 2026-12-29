@@ -59,6 +59,11 @@ type ProxyAudit struct {
 	Decision       string `json:"decision"`
 	PolicyRuleID   int64  `json:"policy_rule_id,omitempty"`
 	ResponseStatus int    `json:"response_status,omitempty"`
+	// Set only on approval requests, so approvers can see what they decide on.
+	Command             []string `json:"command,omitempty"`
+	CommandOmittedBytes int      `json:"command_omitted_bytes,omitempty"`
+	Container           string   `json:"container,omitempty"`
+	ObjectName          string   `json:"object_name,omitempty"`
 }
 
 type EnrollRequest struct {

@@ -17,7 +17,7 @@ func TestApprovalCanBeAddedAfterDenialAndConsumedOnce(t *testing.T) {
 	if !ok {
 		t.Fatal("request did not classify")
 	}
-	fingerprint := policy.Fingerprint(request, nil)
+	fingerprint := policy.Fingerprint(request, "", nil)
 	err := store.Put(v1.Session{
 		ID: "session", AgentID: "agent", Token: "token", ExpiresAt: expires,
 		Rules: []v1.PolicyRule{{PolicyRuleID: 42, Effect: "REQUIRE_APPROVAL", Verbs: []string{"delete"}, APIGroups: []string{""}, Resources: []string{"pods"}, Namespaces: []string{"prod"}}},
@@ -64,8 +64,28 @@ func TestDiscoveryRuleDoesNotBypassResourceApproval(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	ruleID, err := store.AuthorizePolicyWithRule("discovery-rule", request, policy.Fingerprint(request, nil))
+	ruleID, err := store.AuthorizePolicyWithRule("discovery-rule", request, policy.Fingerprint(request, "", nil))
 	if err == nil || ruleID != 99 || !strings.Contains(err.Error(), ErrApprovalRequired.Error()) {
 		t.Fatalf("expected approval requirement from rule 99, got rule=%d err=%v", ruleID, err)
+	}
+}
+
+func TestDeniedStreamBlocksOnlyTheOtherTransportOnce(t *testing.T) {
+	store := NewStore()
+	if err := store.Put(v1.Session{ID: "s", AgentID: "a", Token: "t", ExpiresAt: time.Now().Add(time.Minute)}); err != nil {
+		t.Fatal(err)
+	}
+	if store.ConsumeDeniedStream("s", "key", "create") {
+		t.Fatal("nothing was denied yet")
+	}
+	store.DenyStream("s", "key", "get")
+	if store.ConsumeDeniedStream("s", "key", "get") || store.ConsumeDeniedStream("s", "other", "create") {
+		t.Fatal("a new attempt or another command must not be blocked")
+	}
+	if !store.ConsumeDeniedStream("s", "key", "create") {
+		t.Fatal("the retry must be blocked")
+	}
+	if store.ConsumeDeniedStream("s", "key", "create") {
+		t.Fatal("a denial must block one retry only")
 	}
 }

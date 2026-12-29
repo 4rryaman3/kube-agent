@@ -68,9 +68,12 @@ func Classify(method, path, rawQuery string, headers http.Header) (Request, bool
 	out.Verb = verb(method, out.Name, out.Watch)
 	return out, out.Resource != "" && out.Verb != ""
 }
-func Fingerprint(r Request, body []byte) string {
+
+// Fingerprint identifies one exact operation. The query is part of it because
+// exec carries its command there: an approval must not cover another command.
+func Fingerprint(r Request, rawQuery string, body []byte) string {
 	bh := sha256.Sum256(body)
-	canonical := strings.Join([]string{r.Verb, r.APIGroup, r.Version, r.Namespace, r.Resource, r.Name, r.Subresource, r.NonResourceURL, b(r.Watch), b(r.Upgrade), hex.EncodeToString(bh[:])}, "\n")
+	canonical := strings.Join([]string{r.Verb, r.APIGroup, r.Version, r.Namespace, r.Resource, r.Name, r.Subresource, r.NonResourceURL, b(r.Watch), b(r.Upgrade), rawQuery, hex.EncodeToString(bh[:])}, "\n")
 	sum := sha256.Sum256([]byte(canonical))
 	return hex.EncodeToString(sum[:])
 }

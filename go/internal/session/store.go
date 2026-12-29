@@ -20,7 +20,18 @@ type stored struct {
 	v1.Session
 	TokenHash string
 	Revoked   bool
+	// deniedStreams maps a policy.StreamKey to its latest refusal.
+	deniedStreams map[string]deniedStream
 }
+
+type deniedStream struct {
+	verb  string
+	until time.Time
+}
+
+// deniedStreamWindow only needs to outlast kubectl's immediate retry.
+const deniedStreamWindow = 30 * time.Second
+
 type Store struct {
 	mu       sync.RWMutex
 	sessions map[string]stored
@@ -161,6 +172,42 @@ func (s *Store) AuthorizePolicyWithRule(id string, request policy.Request, finge
 		}
 	}
 	return 0, errors.New("policy denied request")
+}
+
+// DenyStream remembers that an approver refused a streaming operation, so the
+// client's retry over its other transport is refused too.
+func (s *Store) DenyStream(id, key, verb string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	current, ok := s.sessions[id]
+	if !ok {
+		return
+	}
+	now := time.Now()
+	if current.deniedStreams == nil {
+		current.deniedStreams = map[string]deniedStream{}
+	}
+	for existing, denied := range current.deniedStreams {
+		if now.After(denied.until) {
+			delete(current.deniedStreams, existing)
+		}
+	}
+	current.deniedStreams[key] = deniedStream{verb: verb, until: now.Add(deniedStreamWindow)}
+	s.sessions[id] = current
+}
+
+// ConsumeDeniedStream reports whether this is the other-transport retry of a
+// refused operation. It matches once; running the command again with the same
+// verb is a new request that an approver can decide on.
+func (s *Store) ConsumeDeniedStream(id, key, verb string) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	denied, ok := s.sessions[id].deniedStreams[key]
+	if !ok || denied.verb == verb {
+		return false
+	}
+	delete(s.sessions[id].deniedStreams, key)
+	return time.Now().Before(denied.until)
 }
 
 func (s *Store) AddApproval(id string, approval v1.OperationApproval) error {

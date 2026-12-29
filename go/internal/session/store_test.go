@@ -35,7 +35,7 @@ func TestAuthorizationRevocationAndPolicy(t *testing.T) {
 func TestRealtimeApprovalWakesPendingOperation(t *testing.T) {
 	store := NewStore()
 	request, _ := policy.Classify(http.MethodDelete, "/api/v1/namespaces/team/pods/p1", "", http.Header{})
-	fingerprint := policy.Fingerprint(request, nil)
+	fingerprint := policy.Fingerprint(request, "", nil)
 	expiresAt := time.Now().Add(time.Minute)
 	if err := store.Put(v1.Session{
 		ID: "realtime-approved", AgentID: "agent", Token: "token", ExpiresAt: expiresAt,
@@ -91,7 +91,7 @@ func TestRealtimeDenialWakesPendingOperation(t *testing.T) {
 func TestKubernetesPolicyAndApprovalAreDefaultDenyAndSingleUse(t *testing.T) {
 	s := NewStore()
 	req, _ := policy.Classify(http.MethodDelete, "/api/v1/namespaces/team/pods/p1", "", http.Header{})
-	fingerprint := policy.Fingerprint(req, nil)
+	fingerprint := policy.Fingerprint(req, "", nil)
 	in := v1.Session{ID: "s2", AgentID: "a", Token: "token", ExpiresAt: time.Now().Add(time.Minute), Rules: []v1.PolicyRule{{Effect: "REQUIRE_APPROVAL", Verbs: []string{"delete"}, APIGroups: []string{""}, Resources: []string{"pods"}, Namespaces: []string{"team"}}}, Approvals: []v1.OperationApproval{{Fingerprint: fingerprint, ExpiresAt: time.Now().Add(time.Minute)}}}
 	if err := s.Put(in); err != nil {
 		t.Fatal(err)
@@ -103,7 +103,7 @@ func TestKubernetesPolicyAndApprovalAreDefaultDenyAndSingleUse(t *testing.T) {
 		t.Fatal("single-use approval was reused")
 	}
 	other, _ := policy.Classify(http.MethodGet, "/api/v1/namespaces/team/secrets", "", http.Header{})
-	if err := s.AuthorizePolicy("s2", other, policy.Fingerprint(other, nil)); err == nil {
+	if err := s.AuthorizePolicy("s2", other, policy.Fingerprint(other, "", nil)); err == nil {
 		t.Fatal("unmatched request was not denied")
 	}
 }
