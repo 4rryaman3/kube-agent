@@ -90,7 +90,7 @@ function Read-GatewayEnvironment([string]$Path) {
     if ($config.STATE_DIR -and $config.STATE_DIR -ne '/var/lib/securden-kube-gateway') {
         throw 'This deployment uses /var/lib/securden-kube-gateway as its state directory.'
     }
-    if (!$config.LISTEN_ADDR) { $config.LISTEN_ADDR = ':8443' }
+    if (!$config.LISTEN_ADDR) { $config.LISTEN_ADDR = ':' + ([uri]$config.GATEWAY_PUBLIC_URL).Port }
     if ($config.LISTEN_ADDR -notmatch '^:\d{1,5}$' -or
         [int]$config.LISTEN_ADDR.Substring(1) -lt 1 -or [int]$config.LISTEN_ADDR.Substring(1) -gt 65535) {
         throw 'Use LISTEN_ADDR=:port with a port between 1 and 65535.'
