@@ -409,7 +409,11 @@ func (s *Server) proxy(w http.ResponseWriter, r *http.Request) {
 			}
 			if errors.Is(approvalErr, context.DeadlineExceeded) || errors.Is(approvalErr, context.Canceled) {
 				log.Printf("kubernetes proxy approval timed out: session_id=%s request_id=%s policy_rule_id=%d", sessionID, requestID, policyRuleID)
-				http.Error(w, "Kubernetes operation approval timed out", http.StatusGatewayTimeout)
+				writeJSON(w, http.StatusForbidden, map[string]any{
+					"apiVersion": "v1", "kind": "Status", "status": "Failure",
+					"reason": "Forbidden", "code": http.StatusForbidden,
+					"message": "The approval request expired. Run the command again to request approval.",
+				})
 				return
 			}
 			log.Printf("kubernetes approval wait failed: session_id=%s request_id=%s error=%v", sessionID, requestID, approvalErr)

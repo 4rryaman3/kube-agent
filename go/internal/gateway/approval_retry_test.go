@@ -33,8 +33,9 @@ func TestRejectedExecIsNotAskedAgainOnRetry(t *testing.T) {
 	defer pam.Close()
 
 	server := New(nil, nil, "key", pam.URL, "secret")
-	if err := server.Sessions.Put(v1.Session{ID: "s1", AgentID: "a1", ClusterUID: "c1", Token: "token", ExpiresAt: time.Now().Add(15 * time.Second),
-		Rules: []v1.PolicyRule{{PolicyRuleID: 7, Effect: "REQUIRE_APPROVAL", Verbs: []string{"*"}, APIGroups: []string{"*"}, Resources: []string{"*"}, Subresources: []string{"*"}, Namespaces: []string{"*"}, AllowUpgrade: true}}}); err != nil {
+	sess := v1.Session{ID: "s1", AgentID: "a1", ClusterUID: "c1", Token: "token", ExpiresAt: time.Now().Add(15 * time.Second),
+		Rules: []v1.PolicyRule{{PolicyRuleID: 7, Effect: "REQUIRE_APPROVAL", Verbs: []string{"*"}, APIGroups: []string{"*"}, Resources: []string{"*"}, Subresources: []string{"*"}, Namespaces: []string{"*"}, AllowUpgrade: true}}}
+	if err := server.Sessions.Put(sess); err != nil {
 		t.Fatal(err)
 	}
 	routes := server.Routes()
@@ -69,7 +70,7 @@ func TestRejectedExecIsNotAskedAgainOnRetry(t *testing.T) {
 		out := make(chan result, 1)
 		go func() {
 			req, _ := http.NewRequest(method, gateway.URL+"/clusters/c1/api/v1/namespaces/default/pods/web/exec?command=sh&command="+command, nil)
-			req.Header.Set("Authorization", "Bearer s1.token")
+			req.Header.Set("Authorization", "Bearer "+sess.ID+".token")
 			req.Header.Set("Connection", "Upgrade")
 			req.Header.Set("Upgrade", "websocket")
 			resp, err := gateway.Client().Do(req)
@@ -127,4 +128,24 @@ func TestRejectedExecIsNotAskedAgainOnRetry(t *testing.T) {
 	again := send(http.MethodGet, "one")
 	rejectNext([]string{"sh", "one"})
 	expectDenied(<-again)
+
+	// A short-lived session bounds the approval wait without a five-minute test.
+	sess.ID = "s2"
+	sess.ExpiresAt = time.Now().Add(time.Second)
+	if err := server.Sessions.Put(sess); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case got := <-send(http.MethodGet, "expired"):
+		var status struct {
+			Kind    string
+			Message string
+		}
+		if err := json.Unmarshal([]byte(got.body), &status); err != nil || got.status != http.StatusForbidden ||
+			status.Kind != "Status" || !strings.Contains(status.Message, "approval request expired") {
+			t.Fatalf("unexpected expired approval response: %+v", got)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("approval did not expire")
+	}
 }
